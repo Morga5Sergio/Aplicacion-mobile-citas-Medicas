@@ -2,6 +2,7 @@ package net.simplifiedcoding.mlkitsample
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts.*
 import net.simplifiedcoding.mlkitsample.databinding.ActivityMainBinding
 import net.simplifiedcoding.mlkitsample.facedetector.FaceDetectionActivity
@@ -33,6 +34,12 @@ class MainActivity : AppCompatActivity() {
         binding.buttonFaceDetect.setOnClickListener {
             this.action = Action.FACE_DETECTION
             requestCameraAndStart()
+        }
+
+        binding.btnLogin.setOnClickListener {
+            Log.i("GaryMorga " , "Ingresa a la aplicacion");
+            /*this.action = Action.FACE_DETECTION
+            requestCameraAndStart()*/
         }
     }
 
