@@ -1,5 +1,6 @@
 package net.simplifiedcoding.mlkitsample
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -40,6 +41,8 @@ class MainActivity : AppCompatActivity() {
             Log.i("GaryMorga " , "Ingresa a la aplicacion");
             /*this.action = Action.FACE_DETECTION
             requestCameraAndStart()*/
+            val intent = Intent(this, MenuSlideCon::class.java)
+            startActivity(intent)
         }
     }
 
