@@ -3,27 +3,28 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view"
     >
-
  <group android:checkableBehavior="single">
-        <!--<item
-            android:id="@+id/id_inicio"
-            android:icon="@drawable/icono_home"
-            android:title="@string/menu_inicio" />
         <item
-            android:id="@+id/idActualizarDatos"
-            android:icon="@drawable/icono_update"
-            android:title="@string/menu_actualizacion" />
-        <item
-            android:id="@+id/citasMedicas"
-            android:icon="@drawable/icono_cita"
-            android:title="@string/menu_cita" />
-        <item
-            android:id="@+id/historial"
-            android:icon="@drawable/icono_cita"
-            android:title="@string/menu_historial" />-->
-        <item
-            android:id="@+id/id_cerrar_session"
-            android:icon="@drawable/persona_uno"
-            android:title="Iniciar" />
+         android:id="@+id/home"
+         android:icon="@drawable/persona_uno"
+         android:title="@string/home" />
+         <item
+             android:id="@+id/update_datos"
+             android:icon="@drawable/update_24_morga"
+             android:title="@string/update"/>
+         <item
+             android:id="@+id/cita_medica"
+             android:icon="@drawable/list_cita_morga"
+             android:title="@string/citaDental"
+             />
+         <item
+             android:id="@+id/historyDental"
+             android:icon="@drawable/list_cita_morga"
+             android:title="@string/historyApp"/>
+         <item
+             android:id="@+id/closeApp"
+             android:icon="@drawable/vec_close"
+             android:title="@string/closeApp"/>
+
     </group>
 </menu>

@@ -14,6 +14,9 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 //import androidx.navigation.NavController
 import com.google.android.material.navigation.NavigationView
+import net.simplifiedcoding.mlkitsample.fragmentos.CitaMedicaFragment
+import net.simplifiedcoding.mlkitsample.fragmentos.HistorialMedicoFragment
+import net.simplifiedcoding.mlkitsample.fragmentos.UpdateFragment
 
 class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelectedListener {
 
@@ -37,18 +40,29 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
         //navController = Navigation.findNavController(this, R.id.)
 
         val navigationView:NavigationView = findViewById(R.id.nav_view)
+        // Establecer el fragmento por defecto
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.frameLayout,InicioFragment())
+            .commit()
 
         // navigationView.setNavigationItemSelectedListener(this)
         navigationView.setNavigationItemSelectedListener{
             when(it.itemId){
-                R.id.id_cerrar_session -> replaceFragment(InicioFragment(), it.title.toString() )
+                R.id.home -> replaceFragment(InicioFragment(), it.title.toString())
+                R.id.update_datos -> replaceFragment(UpdateFragment(), it.title.toString())
+                R.id.cita_medica -> replaceFragment(CitaMedicaFragment(), it.title.toString())
+                R.id.historyDental -> replaceFragment(HistorialMedicoFragment(), it.title.toString())
+                R.id.closeApp -> cerraSesion()
             }
+            it.isChecked = true
+            drawer.closeDrawers()
             true
         }
-
-
     }
 
+    private fun cerraSesion(){
+        Toast.makeText(this, "Se va a cerrar la sesión ", Toast.LENGTH_SHORT).show()
+    }
     private fun replaceFragment(fragment: Fragment, title:String){
         val fragmentManager = supportFragmentManager
         val fragmentTransaction = fragmentManager.beginTransaction()
@@ -60,7 +74,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
 
         when(item.itemId){
-            R.id.id_cerrar_session -> Toast.makeText(this, "Item 1", Toast.LENGTH_SHORT).show()
+            R.id.closeApp -> Toast.makeText(this, "Item 1", Toast.LENGTH_SHORT).show()
         }
 
         drawer.closeDrawer(GravityCompat.START);
