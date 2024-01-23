@@ -1,8 +1,10 @@
 package net.simplifiedcoding.mlkitsample
 
+import Usuario
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
@@ -30,6 +32,12 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
 
         val toolbar:Toolbar = findViewById(R.id.toolbar_main)
         setSupportActionBar(toolbar)
+        // Obtener el Intent que inició esta actividad
+        val intent = intent
+
+        // Obtener el objeto Usuario del Intent
+        val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
+        Log.i("MorgaGaryS", " REcibe" +  usuario)
         drawer = findViewById(R.id.drawer_layout)
 
         toogle = ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
