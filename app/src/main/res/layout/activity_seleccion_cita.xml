@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- androidx.constraintlayout.widget.ConstraintLayout -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/fondo_blanco_azul"
+    tools:context=".actividades.SeleccionCitaActivity">
+<!--    android:background="?attr/colorPrimary"-->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/myToolbarCitaMedica"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#00668A"
+        app:title="App Consultorio Dental"
+        app:titleTextColor="@android:color/background_light" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SELECCIONE SU CITA"
+        android:layout_marginBottom="5dp"
+        android:layout_marginTop="60dp"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:textStyle="bold">
+    </TextView>
+    <TextView
+        android:id="@+id/idFechaHoy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FECHA HOY"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:textSize="15sp"
+        android:textStyle="bold">
+    </TextView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerIdficha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="7dp"
+        >
+    </androidx.recyclerview.widget.RecyclerView>
+</LinearLayout>

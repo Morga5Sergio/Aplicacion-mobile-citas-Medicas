@@ -17,6 +17,7 @@ import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetector
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import net.simplifiedcoding.mlkitsample.CameraXViewModel
+import net.simplifiedcoding.mlkitsample.MenuSlideCon
 import net.simplifiedcoding.mlkitsample.databinding.ActivityFaceDetectionBinding
 import java.util.concurrent.Executors
 
@@ -91,9 +92,14 @@ class FaceDetectionActivity : AppCompatActivity() {
             InputImage.fromMediaImage(imageProxy.image!!, imageProxy.imageInfo.rotationDegrees)
         detector.process(inputImage).addOnSuccessListener { faces ->
             binding.graphicOverlay.clear()
+            /*val intent = Intent(this, MenuSlideCon::class.java)
+            startActivity(intent)*/
             faces.forEach { face ->
                 val faceBox = FaceBox(binding.graphicOverlay, face, imageProxy.image!!.cropRect)
                 binding.graphicOverlay.add(faceBox)
+                Log.i("Deteccion", " Entra en la Deteccion");
+                val intent = Intent(this, MenuSlideCon::class.java)
+                startActivity(intent)
             }
         }.addOnFailureListener {
             it.printStackTrace()

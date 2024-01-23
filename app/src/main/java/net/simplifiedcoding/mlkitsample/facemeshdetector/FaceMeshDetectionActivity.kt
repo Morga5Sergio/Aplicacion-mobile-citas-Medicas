@@ -20,6 +20,7 @@ import com.google.mlkit.vision.facemesh.FaceMeshDetection
 import com.google.mlkit.vision.facemesh.FaceMeshDetector
 import com.google.mlkit.vision.facemesh.FaceMeshDetectorOptions
 import net.simplifiedcoding.mlkitsample.CameraXViewModel
+import net.simplifiedcoding.mlkitsample.MenuSlideCon
 import net.simplifiedcoding.mlkitsample.R
 import net.simplifiedcoding.mlkitsample.databinding.ActivityFaceDetectionBinding
 import net.simplifiedcoding.mlkitsample.facedetector.FaceBox
@@ -94,6 +95,7 @@ class FaceMeshDetectionActivity : AppCompatActivity() {
         detector.process(inputImage).addOnSuccessListener { faces ->
             faces.forEach { face ->
                 //@Todo draw face mesh here
+
             }
         }.addOnFailureListener {
             it.printStackTrace()

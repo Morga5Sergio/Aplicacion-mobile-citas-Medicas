@@ -29,7 +29,9 @@
                 android:id="@+id/idButtonEspecialidad"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:background="@drawable/diente_fragturado"/>
+                android:background="@drawable/extraccciones"/>
+
+            <!--android:background="@drawable/diente_fragturado"-->
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

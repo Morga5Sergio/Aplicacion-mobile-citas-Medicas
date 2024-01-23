@@ -61,7 +61,8 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
     }
 
     private fun cerraSesion(){
-        Toast.makeText(this, "Se va a cerrar la sesión ", Toast.LENGTH_SHORT).show()
+        // Toast.makeText(this, "Se va a cerrar la sesión ", Toast.LENGTH_SHORT).show()
+        finish()
     }
     private fun replaceFragment(fragment: Fragment, title:String){
         val fragmentManager = supportFragmentManager
