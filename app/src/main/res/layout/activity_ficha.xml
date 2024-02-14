@@ -33,7 +33,7 @@
         android:id="@+id/txtFechaActual"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="09/01/2024"
+        android:text="02/03/2024"
         android:textSize="18dp"
         android:layout_gravity="center"
         android:gravity="center"/>

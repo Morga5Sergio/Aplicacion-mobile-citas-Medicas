@@ -8,7 +8,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
+    tools:context=".fragmentos.HistorialMedicoFragment"
     android:orientation="vertical">
 
     <!--tools:context="com.example.gary.primerapruebaalexander.HistorialFragment"
@@ -36,6 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:text="Paola Quispe Mamani"
             android:textSize="13dp"
             android:layout_marginBottom="5dp"
             android:layout_marginTop="5dp"
@@ -148,7 +149,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/idReciclerHistorial"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp">
         </androidx.recyclerview.widget.RecyclerView>

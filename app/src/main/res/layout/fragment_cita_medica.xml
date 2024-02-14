@@ -45,7 +45,7 @@
                 android:layout_marginLeft="10dp"
                 android:layout_marginBottom="5dp"
                 android:gravity="left"
-                android:text="Paola Quispe Mamani"
+                android:text="Paola Patricia Quispe Mamani"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -76,28 +76,6 @@
                     android:text="8328973"
                     android:textStyle="bold" />
             </LinearLayout>
-
-     <!--       <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginBottom="5dp"
-                android:gravity="left"
-                android:text="Parentesco:"
-                android:textColor="#94bae5"
-                android:textSize="12dp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/id_beneficiario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginBottom="5dp"
-                android:gravity="left"
-                android:text="Parentesco:"
-                android:textSize="12dp"
-                android:textStyle="bold" />-->
 
         </LinearLayout>
         <!-- TODO Importamos el componente recicler View -->

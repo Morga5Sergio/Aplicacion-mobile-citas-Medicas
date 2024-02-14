@@ -5,11 +5,7 @@
     android:background="#EDEDED"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
     tools:context=".MainActivity">
-
-    <!--android:background="#EDEDED"
-    -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -62,9 +58,7 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     />
-            <!--</com.google.android.material.textfield.TextInputLayout>-->
 
-            <!--android:textColor="#FFF"-->
             <Button
                 android:id="@+id/btn_login"
                 android:layout_width="match_parent"

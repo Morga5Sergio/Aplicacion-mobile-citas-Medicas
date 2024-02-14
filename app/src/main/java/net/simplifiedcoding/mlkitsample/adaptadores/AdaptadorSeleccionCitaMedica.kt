@@ -26,6 +26,13 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>):RecyclerV
     override fun onBindViewHolder(holder: ViewHolderDatosCita, position: Int) {
         val item = dataList[position]
         holder.tituloMedico.text = item
+        holder.checkBoxLunes.isChecked = true;
+        holder.checkBoxMartes.isChecked = true;
+        holder.checkBoxMiercoles.isChecked = true;
+        holder.checkboxJueves.isChecked = true;
+        holder.checkBoxViernes.isChecked = true;
+        holder.checkBoxSabado.isChecked = false;
+
         /*holder.ButtonViewItem.setBackgroundResource(dataListImagenes.get(position))
         holder.textViewTitulo.setText(dataListEspecialidades.get(position))*/
     }
@@ -43,7 +50,7 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>):RecyclerV
         private val context: Context = itemView.context
         val tituloMedico: TextView = itemView.findViewById(R.id.idMedico)
         val textViewMedicoHorario:TextView  = itemView.findViewById(R.id.idMedicoHorario)
-        val checkBoxLunes: CheckBox = itemView.findViewById(R.id.checkBoxLunes)
+        var checkBoxLunes: CheckBox = itemView.findViewById(R.id.checkBoxLunes);
         val checkBoxMartes: CheckBox  = itemView.findViewById(R.id.checkBoxMartes)
         val checkBoxMiercoles :CheckBox = itemView.findViewById(R.id.checkBoxMiercoles)
         val checkboxJueves :CheckBox = itemView.findViewById(R.id.checkBoxJueves)

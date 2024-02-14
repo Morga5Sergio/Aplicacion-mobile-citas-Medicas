@@ -17,16 +17,16 @@
         android:background="#00668A"
         app:title="App Consultorio Dental"
         app:titleTextColor="@android:color/background_light" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="SELECCIONE SU CITA"
-        android:layout_marginBottom="5dp"
         android:layout_marginTop="60dp"
+        android:layout_marginBottom="5dp"
         android:gravity="center"
+        android:text="SELECCIONE SU CITA"
         android:textSize="15sp"
-        android:textStyle="bold">
-    </TextView>
+        android:textStyle="bold"></TextView>
     <TextView
         android:id="@+id/idFechaHoy"
         android:layout_width="match_parent"

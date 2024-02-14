@@ -1,11 +1,9 @@
 package net.simplifiedcoding.mlkitsample.actividades
 
-import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
-import androidx.core.content.ContentProviderCompat
 import net.simplifiedcoding.mlkitsample.R
 
 class FichaActivity : AppCompatActivity() {

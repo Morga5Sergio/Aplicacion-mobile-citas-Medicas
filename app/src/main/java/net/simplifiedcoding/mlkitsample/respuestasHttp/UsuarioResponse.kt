@@ -26,7 +26,15 @@ data class Usuario(
     @SerializedName("direccion")
     val direccion: String?,
     @SerializedName("correo")
-    val correo: String?
+    val correo: String?,
+    @SerializedName("ci")
+    val ci: String?,
+    @SerializedName("celular")
+    val celular: String?,
+    @SerializedName("telefono")
+    val telefono: String?,
+    @SerializedName("id_persona")
+    val id_persona: String?,
 ) :Parcelable{
     constructor(parcel: Parcel) : this(
         parcel.readString(),
@@ -37,13 +45,16 @@ data class Usuario(
         parcel.readString(),
         parcel.readInt(),
         parcel.readString(),
-        parcel.readString()
+        parcel.readString(),
+        parcel.readString(),
+        parcel.readString(),
+        parcel.readString(),
+        parcel.readString(),
     ) {
     }
 
-    override fun toString(): String {
-        return "Usuario(materno='$materno', genero='$genero', paterno='$paterno', password='$password', login='$login', nombre='$nombre', id=$id, direccion='$direccion', correo='$correo')"
-    }
+
+
 
     override fun describeContents(): Int {
         return 0
@@ -59,7 +70,16 @@ data class Usuario(
         parcel.writeInt(id)
         parcel.writeString(direccion)
         parcel.writeString(correo)
+        parcel.writeString(ci)
+        parcel.writeString(celular)
+        parcel.writeString(telefono)
+        parcel.writeString(id_persona)
     }
+
+    override fun toString(): String {
+        return "Usuario(materno=$materno, genero=$genero, paterno=$paterno, password=$password, login=$login, nombre=$nombre, id=$id, direccion=$direccion, correo=$correo, ci=$ci, celular=$celular, telefono=$telefono, id_persona=$id_persona)"
+    }
+
 
     companion object CREATOR : Parcelable.Creator<Usuario> {
         override fun createFromParcel(parcel: Parcel): Usuario {

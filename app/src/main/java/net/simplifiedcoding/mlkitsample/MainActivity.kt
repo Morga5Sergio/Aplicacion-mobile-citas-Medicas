@@ -38,27 +38,14 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // TODO Internet
-
-        // TODO Consulta de servicio con
         var requestQueue: RequestQueue  = Volley.newRequestQueue(this);
-        val url = "http://192.168.1.202/BackProyectoDental/consultaUsuarioRegistrado.php"
-        // TODO Parametros con POST
-        /*val jsonObject = JSONObject()
-        jsonObject.put("id", "pass123");*/
-
+        val url = "http://192.168.1.210/BackProyectoDental/consultaUsuarioRegistrado.php"
 
         binding.buttonOpenScanner.setOnClickListener {
             /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/
             val snackbar2 = Snackbar.make(it, "Registrara Usuario", 1500)
             snackbar2.show()
         }
-
-        binding.buttonFaceDetect.setOnClickListener {
-            this.action = Action.FACE_DETECTION
-            requestCameraAndStart()
-        }
-
         binding.btnLogin.setOnClickListener {
             /*this.action = Action.FACE_DETECTION
             requestCameraAndStart()*/
@@ -90,6 +77,10 @@ class MainActivity : AppCompatActivity() {
                                                       usuarios[0].id,
                                                       usuarios[0].direccion,
                                                       usuarios[0].correo,
+                                                      usuarios[0].ci,
+                                                      usuarios[0].celular,
+                                                      usuarios[0].telefono,
+                                                      usuarios[0].id_persona
                                                         );
                             val intent = Intent(this, MenuSlideCon::class.java)
                             intent.putExtra("claveUsu", usuario_uno)
@@ -98,13 +89,8 @@ class MainActivity : AppCompatActivity() {
                             val snackbar2 = Snackbar.make(it, "EL código no es correcto", 1500)
                             snackbar2.show()
                         }
-                        /*for (usuario in usuarios) {
-                            println("ID: ${usuario.id}, Nombre: ${usuario.nombre}, Correo: ${usuario.correo}")
-                            // Puedes realizar otras operaciones con los datos del usuario según tus necesidades
-                        }*/
                     },
                     { error ->
-                        // Manejar errores de la solicitud
                         println("Error: ${error.message}")
                     }
                 )
@@ -113,6 +99,11 @@ class MainActivity : AppCompatActivity() {
                 snackbar.show() // Muestra el Snackbar
             }
         }
+        binding.buttonFaceDetect.setOnClickListener {
+            this.action = Action.FACE_DETECTION
+            requestCameraAndStart()
+        }
+
     }
 
 

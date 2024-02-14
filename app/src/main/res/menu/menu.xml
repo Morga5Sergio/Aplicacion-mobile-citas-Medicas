@@ -22,9 +22,14 @@
              android:icon="@drawable/list_cita_morga"
              android:title="@string/historyApp"/>
          <item
+             android:id="@+id/seguimientoPagos"
+             android:icon="@drawable/pagos_24"
+             android:title="@string/seguimientoPagos"/>
+         <item
              android:id="@+id/closeApp"
-             android:icon="@drawable/vec_close"
+             android:icon="@drawable/cerrrar_vec"
              android:title="@string/closeApp"/>
+
 
     </group>
 </menu>
