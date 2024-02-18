@@ -79,7 +79,7 @@ class CitaMedicaFragment : Fragment() {
     private fun listadoCitasMedicas(idPersona: Int){
 
         var requestQueue: RequestQueue  = Volley.newRequestQueue(context);
-        val url = "http://192.168.1.210/BackProyectoDental/listaEspecialidades.php"
+        val url = "http://192.168.1.211/BackProyectoDental/listaEspecialidades.php"
         val dataListImagenes: MutableList<Int> = mutableListOf()
         val dataList: MutableList<String> = mutableListOf()
         val dataListEspecialidades: MutableList<String> = mutableListOf()
@@ -179,7 +179,7 @@ class CitaMedicaFragment : Fragment() {
         var requestQueue: RequestQueue = Volley.newRequestQueue(view.context);
         val vAsegurado: TextView = view.findViewById(R.id.id_asegurado)
         val vAseguradoCI: TextView = view.findViewById(R.id.id_tipo_afiliado)
-        val url = "http://192.168.1.210/BackProyectoDental/consultarDatosPersonales.php"
+        val url = "http://192.168.1.211/BackProyectoDental/consultarDatosPersonales.php"
 
         val jsonUsuario = JSONObject().apply {
             put("id", idPersona.toInt())

@@ -14,7 +14,9 @@ import androidx.recyclerview.widget.RecyclerView
 import net.simplifiedcoding.mlkitsample.actividades.FichaActivity
 import net.simplifiedcoding.mlkitsample.actividades.SeleccionCitaActivity
 
-class AdaptadorSeleccionCitaMedica(private val dataList: List<String>):RecyclerView.Adapter<AdaptadorSeleccionCitaMedica.ViewHolderDatosCita>() {
+class AdaptadorSeleccionCitaMedica(private val dataList: List<String>,
+                                   private val diaList:List<Int>,
+                                   private val dataListHorarioManana: List<String>):RecyclerView.Adapter<AdaptadorSeleccionCitaMedica.ViewHolderDatosCita>() {
 
     var resId = 0
 
@@ -26,12 +28,14 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>):RecyclerV
     override fun onBindViewHolder(holder: ViewHolderDatosCita, position: Int) {
         val item = dataList[position]
         holder.tituloMedico.text = item
-        holder.checkBoxLunes.isChecked = true;
-        holder.checkBoxMartes.isChecked = true;
-        holder.checkBoxMiercoles.isChecked = true;
-        holder.checkboxJueves.isChecked = true;
-        holder.checkBoxViernes.isChecked = true;
-        holder.checkBoxSabado.isChecked = false;
+        holder.textViewMedicoHorario.text = this.dataListHorarioManana[position]
+        holder.checkBoxLunes.isChecked = this.diaList[position] == 1
+        holder.checkBoxMartes.isChecked = this.diaList[position] == 2
+        holder.checkBoxMiercoles.isChecked = this.diaList[position] == 3
+        holder.checkboxJueves.isChecked = this.diaList[position] == 4
+        holder.checkBoxViernes.isChecked = this.diaList[position] == 5
+        holder.checkBoxSabado.isChecked = this.diaList[position] == 6
+        holder.checkBoxDomingo.isChecked = this.diaList[position] == 7
 
         /*holder.ButtonViewItem.setBackgroundResource(dataListImagenes.get(position))
         holder.textViewTitulo.setText(dataListEspecialidades.get(position))*/
@@ -83,8 +87,12 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>):RecyclerV
                     Log.i("Prueba", "Le da click fasd")
 
                     val intent = Intent(context, FichaActivity::class.java)
+                    intent.putExtra("nombreMedico", dataList[adapterPosition])
+                    intent.putExtra("dia", diaList[adapterPosition])
+                    intent.putExtra("horario", dataListHorarioManana[adapterPosition])
                     context.startActivity(intent)
 
+                    // intent.putExtra("id_especialidad", dataList[adapterPosition])
                     /*val intent = Intent(context, DetallesActivity::class.java)
                     intent.putExtra("Nombre", tituloTv.text)
                     intent.putExtra("IdEspecialidad", getArrayListIdEspecialidad()[adapterPosition])

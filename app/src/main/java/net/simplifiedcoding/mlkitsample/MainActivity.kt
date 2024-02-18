@@ -39,7 +39,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         var requestQueue: RequestQueue  = Volley.newRequestQueue(this);
-        val url = "http://192.168.1.210/BackProyectoDental/consultaUsuarioRegistrado.php"
+        val url = "http://192.168.1.211/BackProyectoDental/consultaUsuarioRegistrado.php"
 
         binding.buttonOpenScanner.setOnClickListener {
             /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/

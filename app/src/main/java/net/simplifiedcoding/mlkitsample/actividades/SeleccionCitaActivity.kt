@@ -12,10 +12,12 @@ import com.android.volley.RequestQueue
 import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
 import com.google.gson.Gson
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import net.simplifiedcoding.mlkitsample.R
 import net.simplifiedcoding.mlkitsample.adaptadores.AdaptadorSeleccionCitaMedica
-import net.simplifiedcoding.mlkitsample.respuestasHttp.DoctorEspecialidades
-import net.simplifiedcoding.mlkitsample.respuestasHttp.ListaDoctoresEspecialidad
+import net.simplifiedcoding.mlkitsample.respuestasHttp.*
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -23,6 +25,13 @@ import java.util.Calendar
 class SeleccionCitaActivity : AppCompatActivity() {
 
     private var vReciclerView : RecyclerView? = null
+    private var dataListNombreDoctoresList: MutableList<String> = mutableListOf()
+    private var pDiaValorList: MutableList<Int> = mutableListOf()
+    private var pHorarioValorListMañana: MutableList<String> = mutableListOf()
+    private var DiasDoctoresList: MutableList<Int> = mutableListOf()
+    private var pDiaValor : Int? =null
+    /*private val dataListNombreDoctoresList: MutableList<String> = mutableListOf()
+    private val DiasDoctoresList: MutableList<Int> = mutableListOf()*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,42 +69,67 @@ class SeleccionCitaActivity : AppCompatActivity() {
 
     }
 
-    private fun consultaMedicoEspecialista(){
-        var requestQueue: RequestQueue = Volley.newRequestQueue(this);
-        val url = "http://192.168.1.210/BackProyectoDental/listaDoctorEspecialidades.php"
-        val jsonUsuario = JSONObject().apply { put("id", 1) }
-        val dataListNombreDoctores: MutableList<String> = mutableListOf()
-        //val dataListNombreDoctores: MutableList<String> = mutableListOf()
-        val jsonObjectRequest = JsonObjectRequest(
-            Request.Method.POST, url, jsonUsuario,
-            { response ->
-                // Manejar la respuesta JSON array
-                val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
-                // Deserializar la respuesta JSON usando el DTO
-                val listaDoctoresEspecialidad = gson.fromJson(response.toString(), ListaDoctoresEspecialidad::class.java)
-                // Acceder a la lista de usuarios
-                val listaDoctores: List<DoctorEspecialidades> = listaDoctoresEspecialidad.arrEspecialidades
+    private fun consultaMedicoEspecialista() {
+        val scope = CoroutineScope(Dispatchers.Main) // Define el scope de las corrutinas
+        var requestQueue: RequestQueue = Volley.newRequestQueue(this@SeleccionCitaActivity);
 
-                listaDoctores.forEachIndexed { index, doctorEspecialidades ->
-                    val vNombreDoctor = doctorEspecialidades.paterno + " "+ doctorEspecialidades.materno  +" "+ doctorEspecialidades.nombre
+        scope.launch {
 
-                    dataListNombreDoctores.add(vNombreDoctor)
+            // val urlEspecialidad = "http://192.168.1.211/BackProyectoDental/listaDoctorEspecialidades.php"
+            //val urlEspecialidad = "http://192.168.1.211/BackProyectoDental/listaDoctorHorario.php"
+            val url = "http://192.168.1.211/BackProyectoDental/especialidadDoctorHorarioOri.php"
+            val jsonEspecialidad = JSONObject().apply { put("id", 1) }
+            val dataListNombreDoctores: MutableList<String> = mutableListOf()
+            //val dataListNombreDoctores: MutableList<String> = mutableListOf()
+
+            val jsonObjectRequest = JsonObjectRequest(
+                Request.Method.POST, url, jsonEspecialidad,
+                { response ->
+                    // Manejar la respuesta JSON array
+                    val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
+                    // Deserializar la respuesta JSON usando el DTO
+                    // val listaDoctoresEspecialidad = gson.fromJson(response.toString(), ListaDoctoresEspecialidad::class.java)
+                    val listaDoctoresEspecialidad = gson.fromJson(
+                        response.toString(),
+                        ListaDoctorHorario::class.java
+                    )
+                    // Acceder a la lista de usuarios
+                    val listaDoctoresNuevo: List<DoctorHorario> = listaDoctoresEspecialidad.arrDoctorHorario
+                    // val listaDoctoresCopia: List<DoctorEspecialidades> = listaDoctoresEspecialidad.arrEspecialidades
+                    //val dataListNombreDoctoresList: MutableList<String> = mutableListOf()
+                    //val DiasDoctoresList: MutableList<Int> = mutableListOf()
+                    Log.i("GaryMorga", " ArrayEspecialidades==> " + listaDoctoresNuevo);
+
+                    listaDoctoresNuevo.forEachIndexed { index, doctorEspecialidades ->
+                        // val vNombreDoctor = doctorEspecialidades.paterno + " "+ doctorEspecialidades.materno  +" "+ doctorEspecialidades.nombre
+                        // dataListNombreDoctores.add(vNombreDoctor)
+                        val nombreDoctor = doctorEspecialidades.nombre + " " + doctorEspecialidades.materno + " " +  doctorEspecialidades.paterno
+                        dataListNombreDoctoresList.add(nombreDoctor)
+                        pDiaValorList.add(doctorEspecialidades.diaId!!.toInt())
+                        Log.i("ASASAS", " ==> " + doctorEspecialidades.horaInicioMan.toString() )
+                        pHorarioValorListMañana.add(doctorEspecialidades.horaInicioMan.toString())
+                    }
+
+                    Log.i("DatosSDSD", " ListaDoctores==> " + listaDoctoresEspecialidad )
+                    // Iterar sobre los usuarios y realizar operaciones necesarias
+                    vReciclerView!!.layoutManager = LinearLayoutManager(this@SeleccionCitaActivity)
+                    //val dataList = listOf("Rildon Blanco", "Esther Chambi")
+                    val adapter = AdaptadorSeleccionCitaMedica(dataListNombreDoctoresList, pDiaValorList, pHorarioValorListMañana)
+                    vReciclerView!!.adapter = adapter
+
+                    Log.i("DaTOsdF", " ==>dataListNombreDoctoresList_1" + dataListNombreDoctoresList)
+                },
+                { error ->
+                    println("Error: ${error.message}")
                 }
+            )
+            requestQueue.add(jsonObjectRequest);
 
-                Log.i("DatosSDSD", " ListaDoctores==> " + listaDoctoresEspecialidad )
-                // Iterar sobre los usuarios y realizar operaciones necesarias
-
-                vReciclerView!!.layoutManager = LinearLayoutManager(this)
-                //val dataList = listOf("Rildon Blanco", "Esther Chambi")
-                val adapter = AdaptadorSeleccionCitaMedica(dataListNombreDoctores)
-                vReciclerView!!.adapter = adapter
-
-            },
-            { error ->
-                println("Error: ${error.message}")
-            }
-        )
-        requestQueue.add(jsonObjectRequest);
+        }
+        Log.i("DaTOsdF", " ==>dataListNombreDoctoresList_pati " + dataListNombreDoctoresList)
+        Log.i("DaTOsdF", " ==>DiasDoctoresList_pati " + DiasDoctoresList)
+       /* Log.i("DaTOsdF", " ==>dataListNombreDoctoresList " + dataListNombreDoctoresList)
+        Log.i("DaTOsdF", " ==>DiasDoctoresList " + DiasDoctoresList)*/
     }
     // Implementar cualquier acción cuando se presiona el botón de retroceso
     override fun onSupportNavigateUp(): Boolean {

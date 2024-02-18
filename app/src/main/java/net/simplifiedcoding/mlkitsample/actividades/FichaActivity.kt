@@ -2,6 +2,7 @@ package net.simplifiedcoding.mlkitsample.actividades
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.Toast
 import net.simplifiedcoding.mlkitsample.R
@@ -15,6 +16,11 @@ class FichaActivity : AppCompatActivity() {
 
         val btnRegistro: Button = findViewById(R.id.botonDescargaPdf)
 
+        val pNombreMedico = intent.getStringExtra("nombreMedico");
+        val pDia = intent.getIntExtra("dia", 0);
+        val phorario = intent.getStringExtra("horario");
+
+        Log.i("Datos ", " ==>pNombreMedico  " + pNombreMedico + " pDia " + pDia + " phorario " + phorario );
         btnRegistro.setOnClickListener{
             mostrarToast("La descarga del PDF se hizo correctamente")
         }
