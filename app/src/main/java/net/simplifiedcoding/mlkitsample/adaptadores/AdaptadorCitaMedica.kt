@@ -55,6 +55,7 @@ class AdaptadorCitaMedica(private val dataList: List<String>,
 
                     intent.putExtra("id_especialidad", dataList[adapterPosition])
                     intent.putExtra("id_persona", vIdPersona)
+                    intent.putExtra("nombre_especialidad", dataListEspecialidades[adapterPosition])
                     //intent.putExtra("otro_dato", "valor") // P
                     context.startActivity(intent)
                 }

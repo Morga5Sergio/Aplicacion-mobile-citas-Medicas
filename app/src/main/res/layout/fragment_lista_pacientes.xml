@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragmentos.ListaPacientesFragment"
+    android:orientation="vertical">
+
+    <!-- TODO: Update blank fragment layout -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        >
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text=" Lista de Pacientes"
+            android:textSize="18sp"
+            android:layout_marginBottom="5dp"
+            android:layout_marginTop="100dp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/idNombreDoctor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Doctor"
+            android:textSize="13dp"
+            android:layout_marginBottom="5dp"
+            android:layout_marginTop="5dp"
+            android:textStyle="bold" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_gravity="center"
+            >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.1">
+                    <TextView
+                        android:layout_width="43dp"
+                        android:layout_height="35dp"
+                        android:background="@drawable/custom_mensaje_historial"
+                        android:layout_marginRight="2dp"
+                        android:text="Nr"
+                        android:textSize="10dp"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.23"
+                    >
+                    <TextView
+                        android:layout_width="96dp"
+                        android:layout_height="35dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginRight="2dp"
+                        android:background="@drawable/custom_mensaje_historial"
+                        android:text="Nombres"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:textSize="10dp"
+                        />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.23">
+                    <TextView
+                        android:layout_width="95dp"
+                        android:layout_height="35dp"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginLeft="5dp"
+                        android:text="Paterno"
+                        android:background="@drawable/custom_mensaje_historial"
+                        android:textStyle="bold"
+                        android:textSize="10dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.23">
+
+                    <TextView
+                        android:layout_width="90dp"
+                        android:layout_height="35dp"
+                        android:text="Materno"
+                        android:layout_marginRight="2dp"
+                        android:layout_marginLeft="5dp"
+                        android:textStyle="bold"
+                        android:background="@drawable/custom_mensaje_historial"
+                        android:textSize="10dp"
+                        android:layout_gravity="center"
+                        android:gravity="center"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.14">
+                    <TextView
+                        android:layout_width="55dp"
+                        android:layout_height="35dp"
+                        android:layout_marginLeft="6dp"
+                        android:layout_marginRight="2dp"
+                        android:text="sexo"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold"
+                        android:textSize="10dp"
+                        android:background="@drawable/custom_mensaje_historial"
+                        />
+                    <!--android:background="@drawable/s"-->
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/idReciclerListaPacientes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp">
+        </androidx.recyclerview.widget.RecyclerView>
+    </LinearLayout>
+</FrameLayout>

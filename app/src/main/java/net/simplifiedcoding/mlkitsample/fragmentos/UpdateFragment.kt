@@ -22,6 +22,7 @@ import com.google.gson.Gson
 import net.simplifiedcoding.mlkitsample.MenuSlideCon
 import net.simplifiedcoding.mlkitsample.R
 import net.simplifiedcoding.mlkitsample.respuestasHttp.ActualizacionResponse
+import net.simplifiedcoding.mlkitsample.utilidades.GlobalVariables
 import org.json.JSONObject
 
 // TODO: Rename parameter arguments, choose names that match
@@ -94,7 +95,7 @@ class UpdateFragment : Fragment() {
             // Aquí puedes agregar la lógica que deseas realizar cuando se hace clic en el botón
             // Por ejemplo, puedes iniciar la actualización de datos
             var requestQueue: RequestQueue  = Volley.newRequestQueue(view.context);
-            val url = "http://192.168.1.211/BackProyectoDental/actualizarDatosPersonales.php"
+            val url = GlobalVariables.UriActualizarDatosPersonales
 
             val jsonUsuario = JSONObject().apply {
                 put("id", idPersona.toInt())
@@ -148,7 +149,7 @@ class UpdateFragment : Fragment() {
 
     private fun actualizarDatos( view: View, idPersona: Int) {
         var requestQueue: RequestQueue  = Volley.newRequestQueue(view.context);
-        val url = "http://192.168.1.211/BackProyectoDental/consultarDatosPersonales.php"
+        val url = GlobalVariables.UriConsultarDatosPersonales
 
         val jsonUsuario = JSONObject().apply {
             put("id", idPersona.toInt())

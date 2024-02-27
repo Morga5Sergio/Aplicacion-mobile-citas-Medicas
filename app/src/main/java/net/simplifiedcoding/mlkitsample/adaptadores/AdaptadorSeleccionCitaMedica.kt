@@ -35,7 +35,7 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>,
         holder.checkboxJueves.isChecked = this.diaList[position] == 4
         holder.checkBoxViernes.isChecked = this.diaList[position] == 5
         holder.checkBoxSabado.isChecked = this.diaList[position] == 6
-        holder.checkBoxDomingo.isChecked = this.diaList[position] == 7
+        //holder.checkBoxDomingo.isChecked = this.diaList[position] == 7
 
         /*holder.ButtonViewItem.setBackgroundResource(dataListImagenes.get(position))
         holder.textViewTitulo.setText(dataListEspecialidades.get(position))*/
@@ -60,7 +60,7 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>,
         val checkboxJueves :CheckBox = itemView.findViewById(R.id.checkBoxJueves)
         val checkBoxViernes :CheckBox = itemView.findViewById(R.id.checkBoxViernes)
         val checkBoxSabado :CheckBox = itemView.findViewById(R.id.checkBoxSabado)
-        val checkBoxDomingo :CheckBox = itemView.findViewById(R.id.checkBoxDomingo)
+       // val checkBoxDomingo :CheckBox = itemView.findViewById(R.id.checkBoxDomingo)
         val txtNroFicha: TextView = itemView.findViewById(R.id.idNroFicha)
 
         val textViewLunes: TextView = itemView.findViewById(R.id.idTextLunes)
@@ -69,7 +69,7 @@ class AdaptadorSeleccionCitaMedica(private val dataList: List<String>,
         val textViewJueves: TextView = itemView.findViewById(R.id.idTextJueves)
         val textViewViernes: TextView = itemView.findViewById(R.id.idTextViernes)
         val textViewSabado: TextView = itemView.findViewById(R.id.idTextSabado)
-        val textViewDomingo: TextView = itemView.findViewById(R.id.idTextDomingo)
+        //val textViewDomingo: TextView = itemView.findViewById(R.id.idTextDomingo)
 
         val boton :Button = itemView.findViewById(R.id.btnValidat)
 

@@ -26,6 +26,20 @@
              android:icon="@drawable/pagos_24"
              android:title="@string/seguimientoPagos"/>
          <item
+             android:id="@+id/listaPacientes"
+             android:icon="@drawable/list_cita_morga"
+             android:title="Lista de Pacientes"/>
+
+         <item
+             android:id="@+id/historialPago"
+             android:icon="@drawable/list_cita_morga"
+             android:title="Historial de Pago"/>
+
+         <item
+             android:id="@+id/registroCitas"
+             android:icon="@drawable/registro_paciente"
+             android:title="Registrar Paciente"/>
+         <item
              android:id="@+id/closeApp"
              android:icon="@drawable/cerrrar_vec"
              android:title="@string/closeApp"/>

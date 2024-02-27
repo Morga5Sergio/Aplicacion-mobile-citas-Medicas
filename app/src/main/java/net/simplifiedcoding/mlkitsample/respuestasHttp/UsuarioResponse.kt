@@ -52,10 +52,6 @@ data class Usuario(
         parcel.readString(),
     ) {
     }
-
-
-
-
     override fun describeContents(): Int {
         return 0
     }

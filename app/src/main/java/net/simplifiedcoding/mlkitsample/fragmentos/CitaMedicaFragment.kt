@@ -16,11 +16,11 @@ import com.android.volley.RequestQueue
 import com.android.volley.Response
 import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
-
 import com.google.gson.Gson
 import net.simplifiedcoding.mlkitsample.R
 import net.simplifiedcoding.mlkitsample.adaptadores.AdaptadorCitaMedica
 import net.simplifiedcoding.mlkitsample.respuestasHttp.ListaEspecialidades
+import net.simplifiedcoding.mlkitsample.utilidades.GlobalVariables
 import org.json.JSONObject
 
 // TODO: Rename parameter arguments, choose names that match
@@ -79,10 +79,11 @@ class CitaMedicaFragment : Fragment() {
     private fun listadoCitasMedicas(idPersona: Int){
 
         var requestQueue: RequestQueue  = Volley.newRequestQueue(context);
-        val url = "http://192.168.1.211/BackProyectoDental/listaEspecialidades.php"
+        val url = GlobalVariables.UriListarEspecialidades
         val dataListImagenes: MutableList<Int> = mutableListOf()
         val dataList: MutableList<String> = mutableListOf()
         val dataListEspecialidades: MutableList<String> = mutableListOf()
+
         val jsonObjectRequest = JsonObjectRequest(
             Request.Method.GET, url, null,
             { response ->
@@ -179,7 +180,7 @@ class CitaMedicaFragment : Fragment() {
         var requestQueue: RequestQueue = Volley.newRequestQueue(view.context);
         val vAsegurado: TextView = view.findViewById(R.id.id_asegurado)
         val vAseguradoCI: TextView = view.findViewById(R.id.id_tipo_afiliado)
-        val url = "http://192.168.1.211/BackProyectoDental/consultarDatosPersonales.php"
+        val url = GlobalVariables.UriConsultarDatosPersonales
 
         val jsonUsuario = JSONObject().apply {
             put("id", idPersona.toInt())

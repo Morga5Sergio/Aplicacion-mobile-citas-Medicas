@@ -18,6 +18,8 @@ import kotlinx.coroutines.launch
 import net.simplifiedcoding.mlkitsample.R
 import net.simplifiedcoding.mlkitsample.adaptadores.AdaptadorSeleccionCitaMedica
 import net.simplifiedcoding.mlkitsample.respuestasHttp.*
+import net.simplifiedcoding.mlkitsample.utilidades.GlobalVariables
+import net.simplifiedcoding.mlkitsample.utilidades.MySharedPreferences
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -37,12 +39,17 @@ class SeleccionCitaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_seleccion_cita)
 
+        val mySharedPreferences = MySharedPreferences(this)
         // Referenciar la Toolbar desde el archivo XML
         val toolbar: Toolbar = findViewById(R.id.myToolbarCitaMedica)
         val vFechaHoy : TextView = findViewById(R.id.idFechaHoy);
         // TODO Obtener datos de las citas medicas
 
-        val vIdEspecialidad = intent.getStringExtra("id_especialidad");
+        val vIdEspecialidad = intent.getStringExtra("id_especialidad")
+        val vNombreEspecialidad = intent.getStringExtra("nombre_especialidad")
+
+        mySharedPreferences.saveString("nombre_especialidad", vNombreEspecialidad.toString())
+
         Log.i("DatoEspeci", " Morga ===> " + vIdEspecialidad );
         // TODO Se tiene que encontrar a todos los doctores con la especialidad dada
         // Configurar la Toolbar como la Action Bar de la actividad
@@ -74,10 +81,9 @@ class SeleccionCitaActivity : AppCompatActivity() {
         var requestQueue: RequestQueue = Volley.newRequestQueue(this@SeleccionCitaActivity);
 
         scope.launch {
-
             // val urlEspecialidad = "http://192.168.1.211/BackProyectoDental/listaDoctorEspecialidades.php"
             //val urlEspecialidad = "http://192.168.1.211/BackProyectoDental/listaDoctorHorario.php"
-            val url = "http://192.168.1.211/BackProyectoDental/especialidadDoctorHorarioOri.php"
+            val url = GlobalVariables.UriDoctorHorarioEspecialidad
             val jsonEspecialidad = JSONObject().apply { put("id", 1) }
             val dataListNombreDoctores: MutableList<String> = mutableListOf()
             //val dataListNombreDoctores: MutableList<String> = mutableListOf()

@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import net.simplifiedcoding.mlkitsample.R
 
 // TODO: Rename parameter arguments, choose names that match
@@ -22,6 +23,7 @@ class InicioFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
+    private var textNombr: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,9 +40,12 @@ class InicioFragment : Fragment() {
         // Inflate the layout for this fragment
 
         /*val usuarioRecibido = arguments?.getParcelable<Usuario>("DatosActu")
-        val vIdPersona = usuarioRecibido!!.id_persona;*/
+
+        val vIdPersona = usuarioRecibido.*/
 
         val view = inflater.inflate(R.layout.fragment_inicio, container, false)
+        //textNombr = view.findViewById(R.id.id_nombrePaciente);
+        // textNombr!!.setText("PAoflsdkfldsjflsdlkfjsdljflkds")
         return view;
 
     }

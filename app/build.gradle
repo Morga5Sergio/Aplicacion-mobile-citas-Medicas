@@ -13,9 +13,9 @@ android {
         targetSdk 33
         versionCode 1
         versionName "1.0"
-
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
 
     buildTypes {
         release {
@@ -23,6 +23,7 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
+
 
     buildFeatures {
         viewBinding true
@@ -70,4 +71,10 @@ dependencies {
 
     implementation 'com.google.code.gson:gson:2.8.9' // Puedes verificar la última versión en https://github.com/google/gson
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.2.2"
+    implementation "com.dmitryborodin:pdfview-android:1.1.0"
+    // implementation 'com.itextpdf:itext7-core:7.2.1'
+    //implementation 'com.itextpdf:itextg:5.5.10'
+    // implementation 'com.github.barteksc:android-pdf-viewer:2.8.2
+
+    // implementation 'com.github.barteksc:android-pdf-viewer:2.8.1'
 }

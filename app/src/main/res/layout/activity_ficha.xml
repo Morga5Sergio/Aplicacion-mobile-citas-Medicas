@@ -20,7 +20,7 @@
         android:textStyle="bold"/>
 
     <TextView
-        android:id="@+id/txtNroFicha"
+        android:id="@+id/txt_nro_ficha"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="28dp"
@@ -30,7 +30,7 @@
         android:gravity="center"/>
 
     <TextView
-        android:id="@+id/txtFechaActual"
+        android:id="@+id/txt_fecha_actual"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="02/03/2024"
@@ -39,16 +39,16 @@
         android:gravity="center"/>
 
     <TextView
-        android:id="@+id/txtFicha"
+        android:id="@+id/txt_nombre_doctor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ficha para especialidad dental"
+        android:text="Nombre Doctor"
         android:textSize="18dp"
         android:layout_gravity="center"
         android:gravity="center"/>
 
     <TextView
-        android:id="@+id/txtEspecialidad"
+        android:id="@+id/txt_especialidad"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Extracciones"
@@ -56,10 +56,10 @@
         android:layout_gravity="center"
         android:gravity="center"/>
     <TextView
-        android:id="@+id/txtHorario"
+        android:id="@+id/txt_horario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Turno Tarde"
+        android:text="Turno Mañana"
         android:textSize="18dp"
         android:layout_gravity="center"
         android:gravity="center"/>
@@ -72,7 +72,7 @@
         android:gravity="center"/>
 
     <TextView
-        android:id="@+id/txtMatricula"
+        android:id="@+id/txt_cedula"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="CI: 8328973"
@@ -80,7 +80,7 @@
         android:layout_gravity="center"
         android:gravity="center"/>
     <TextView
-        android:id="@+id/txtAfiliado"
+        android:id="@+id/txt_afiliado"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="PAOLA QUISPE MAMANI"
@@ -123,7 +123,7 @@
         android:gravity="left"/>
 
     <Button
-        android:id="@+id/botonDescargaPdf"
+        android:id="@+id/boton_descarga_pdf"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="right"
