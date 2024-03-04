@@ -1,14 +1,15 @@
 plugins {
     id "com.android.application"
     id "org.jetbrains.kotlin.android"
+    id 'com.google.gms.google-services'
 }
 
 android {
-    namespace "net.simplifiedcoding.mlkitsample"
+    namespace "app.unsimpledev.appNotificaciones"
     compileSdk 33
 
     defaultConfig {
-        applicationId "net.simplifiedcoding.mlkitsample"
+        applicationId "app.unsimpledev.appNotificaciones"
         minSdk 24
         targetSdk 33
         versionCode 1
@@ -72,6 +73,14 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.9' // Puedes verificar la última versión en https://github.com/google/gson
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.2.2"
     implementation "com.dmitryborodin:pdfview-android:1.1.0"
+    // TODO Implementacion Firebase
+    // implementation(platform("com.google.firebase:firebase-bom:32.7.3"))
+    //implementation 'com.google.gms:google-services:4.3.9'
+    apply plugin: 'com.google.gms.google-services'
+    implementation platform("com.google.firebase:firebase-bom:32.7.3")
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging:23.4.1'
+    implementation 'com.google.firebase:firebase-messaging-ktx:23.4.1'
     // implementation 'com.itextpdf:itext7-core:7.2.1'
     //implementation 'com.itextpdf:itextg:5.5.10'
     // implementation 'com.github.barteksc:android-pdf-viewer:2.8.2

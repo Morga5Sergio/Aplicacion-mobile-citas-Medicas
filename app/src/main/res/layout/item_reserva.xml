@@ -255,26 +255,25 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="0.1">
+
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="CANTIDAD DE FICHAS:"
                             android:layout_marginTop="11dp"
                             android:layout_marginBottom="10dp"
-                            android:textStyle="bold"
+                            android:text="CANTIDAD DE FICHAS:"
                             android:textSize="12dp"
-                            >
-                        </TextView>
+                            android:textStyle="bold"></TextView>
                     </LinearLayout>
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="0.1">
+                        android:layout_weight="0.14">
                         <TextView
                             android:id="@+id/idNroFicha"
                             android:layout_width="250dp"
                             android:layout_height="wrap_content"
-                            android:text="numero de ficha"
+                            android:text=""
                             android:layout_marginTop="11dp"
                             android:layout_marginBottom="10dp"
                             >

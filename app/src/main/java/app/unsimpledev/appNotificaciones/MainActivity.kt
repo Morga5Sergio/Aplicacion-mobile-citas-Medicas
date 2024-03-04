@@ -1,0 +1,206 @@
+package app.unsimpledev.appNotificaciones
+
+import Usuario
+import UsuarioResponse
+import android.content.Intent
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts.*
+import androidx.appcompat.app.AppCompatActivity
+import com.android.volley.Request
+import com.android.volley.RequestQueue
+import com.android.volley.toolbox.JsonObjectRequest
+import com.android.volley.toolbox.Volley
+import com.google.android.material.snackbar.Snackbar
+import com.google.gson.Gson
+import app.unsimpledev.appNotificaciones.databinding.ActivityMainBinding
+import app.unsimpledev.appNotificaciones.facedetector.FaceDetectionActivity
+import app.unsimpledev.appNotificaciones.qrscanner.ScannerActivity
+import app.unsimpledev.appNotificaciones.respuestasHttp.Doctor
+import app.unsimpledev.appNotificaciones.respuestasHttp.DoctorResponse
+import app.unsimpledev.appNotificaciones.utilidades.GlobalVariables
+import app.unsimpledev.appNotificaciones.utilidades.MySharedPreferences
+import com.google.firebase.FirebaseApp
+import org.json.JSONObject
+
+class MainActivity : AppCompatActivity() {
+
+    private val cameraPermission = android.Manifest.permission.CAMERA
+    private lateinit var binding: ActivityMainBinding
+    private var action = Action.QR_SCANNER
+    private var TipoPersona: String? = null
+
+
+
+    private val requestPermissionLauncher =
+        registerForActivityResult(RequestPermission()) { isGranted ->
+            if (isGranted) {
+                startCamera()
+            }
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        FirebaseApp.initializeApp(this);
+        var requestQueue: RequestQueue  = Volley.newRequestQueue(this);
+        val url = GlobalVariables.UriConsultaRegistroLogin
+        val urlDoctor = GlobalVariables.UriConsultaRegistroDoctor
+        val mySharedPreferences = MySharedPreferences(this)
+        binding.buttonOpenScanner.setOnClickListener {
+            /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/
+            val snackbar2 = Snackbar.make(it, "Registrara Usuario", 1500)
+            snackbar2.show()
+        }
+
+        //binding.switch1.isChecked = true
+        TipoPersona = "doctor"
+        binding.switch1.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                binding.switch1.setText("Doctor")
+                TipoPersona = "doctor"
+                // El Switch está activado
+                // Realiza alguna acción cuando el Switch está activado
+            } else {
+                binding.switch1.setText("Paciente")
+                TipoPersona = "paciente"
+                // El Switch está desactivado
+                // Realiza alguna acción cuando el Switch está desactivado
+            }
+        }
+        binding.btnLogin.setOnClickListener {
+            /*this.action = Action.FACE_DETECTION
+            requestCameraAndStart()*/
+            val snackbar = Snackbar.make(it, "Ingrese su código", 1500)
+            if(binding.edtUsuario.getText().toString() != ""  ){
+
+                // TODO Consulta de codigo
+                val codigo = binding.edtUsuario.getText().toString()
+                // Se va a guardar en SharedPreference
+                mySharedPreferences.saveString("password", codigo)
+                val jsonUsuario = JSONObject().apply {
+                    put("id", codigo)
+                    put("tipo", TipoPersona)
+                }
+
+                if(TipoPersona.equals("paciente")){
+                    val jsonObjectRequest = JsonObjectRequest(
+                        Request.Method.POST, url, jsonUsuario,
+                        { response ->
+                            // Manejar la respuesta JSON array
+                            val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
+                            // Deserializar la respuesta JSON usando el DTO
+                            val usuarioResponse = gson.fromJson(response.toString(), UsuarioResponse::class.java)
+                            // Acceder a la lista de usuarios
+                            val usuarios: List<Usuario> = usuarioResponse.arrUsuario
+                            // Iterar sobre los usuarios y realizar operaciones necesarias
+                            if(usuarios.size > 0){
+                                Log.i("Morga","Ingresa Aqui")
+                                val usuario_uno = Usuario(usuarios[0].materno,
+                                    usuarios[0].genero,
+                                    usuarios[0].paterno,
+                                    usuarios[0].password,
+                                    usuarios[0].login,
+                                    usuarios[0].nombre,
+                                    usuarios[0].id,
+                                    usuarios[0].direccion,
+                                    usuarios[0].correo,
+                                    usuarios[0].ci,
+                                    usuarios[0].celular,
+                                    usuarios[0].telefono,
+                                    usuarios[0].id_persona);
+                                val intent = Intent(this, MenuSlideCon::class.java)
+                                intent.putExtra("claveUsu", usuario_uno)
+                                intent.putExtra("tipoUsuario", TipoPersona)
+                                startActivity(intent)
+                            }else {
+                                val snackbar2 = Snackbar.make(it, "EL código no es correcto o el usuario no es correcto", 1500)
+                                snackbar2.show()
+                            }
+                        },
+                        { error ->
+                            println("Error: ${error.message}")
+                        }
+                    )
+                    requestQueue.add(jsonObjectRequest);
+                }else {
+                    val jsonObjectRequest = JsonObjectRequest(
+                        Request.Method.POST, urlDoctor, jsonUsuario,
+                        { response ->
+                            // Manejar la respuesta JSON array
+                            val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
+                            // Deserializar la respuesta JSON usando el DTO
+                            val usuarioResponse = gson.fromJson(response.toString(), DoctorResponse::class.java)
+                            // Acceder a la lista de usuarios
+                            val usuarios: List<Doctor> = usuarioResponse.arrDoctor
+                            // Iterar sobre los usuarios y realizar operaciones necesarias
+                            if(usuarios.size > 0){
+                                Log.i("Morga","Ingresa Aqui")
+                                val doctor = Doctor(usuarios[0].materno,
+                                    usuarios[0].genero,
+                                    usuarios[0].paterno,
+                                    usuarios[0].password,
+                                    usuarios[0].nombre,
+                                    usuarios[0].id_especialidad,
+                                    usuarios[0].password,
+                                    usuarios[0].ci,
+                                    usuarios[0].id_persona);
+                                val intent = Intent(this, MenuSlideCon::class.java)
+                                intent.putExtra("pDoctor", doctor)
+                                intent.putExtra("tipoUsuario", TipoPersona)
+                                startActivity(intent)
+                            }else {
+                                val snackbar2 = Snackbar.make(it, "EL código no es correcto o el usuario no es correcto", 1500)
+                                snackbar2.show()
+                            }
+                        },
+                        { error ->
+                            println("Error: ${error.message}")
+                        }
+                    )
+                    requestQueue.add(jsonObjectRequest);
+                }
+            }else {
+                snackbar.show() // Muestra el Snackbar
+            }
+        }
+        binding.buttonFaceDetect.setOnClickListener {
+            this.action = Action.FACE_DETECTION
+            requestCameraAndStart()
+        }
+
+    }
+
+    private fun requestCameraAndStart() {
+        if (isPermissionGranted(cameraPermission)) {
+            startCamera()
+        } else {
+            requestCameraPermission()
+        }
+    }
+
+    private fun startCamera() {
+        when (action) {
+            Action.QR_SCANNER -> startScanner()
+            Action.FACE_DETECTION -> FaceDetectionActivity.startActivity(this)
+        }
+    }
+
+    private fun requestCameraPermission() {
+        when {
+            shouldShowRequestPermissionRationale(cameraPermission) -> {
+                cameraPermissionRequest(
+                    positive = { openPermissionSetting() }
+                )
+            }
+            else -> {
+                requestPermissionLauncher.launch(cameraPermission)
+            }
+        }
+    }
+
+    private fun startScanner() {
+        ScannerActivity.startScanner(this)
+    }
+}

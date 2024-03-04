@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Doctor"
+            android:text="Doctor: Rildon Blanco"
             android:textSize="13dp"
             android:layout_marginBottom="5dp"
             android:layout_marginTop="5dp"
