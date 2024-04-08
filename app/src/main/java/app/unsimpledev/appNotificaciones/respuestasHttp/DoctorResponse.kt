@@ -12,8 +12,8 @@ data class DoctorResponse (
 data class Doctor(
     @SerializedName("nombre")
     val nombre: String?,
-    @SerializedName("id_persona")
-    val id_persona: String?,
+    @SerializedName("persona_id")
+    val persona_id: String?,
     @SerializedName("materno")
     val materno: String?,
     @SerializedName("paterno")
@@ -28,6 +28,8 @@ data class Doctor(
     val id_especialidad: String?,
     @SerializedName("password")
     val password: String?,
+    @SerializedName("doctor_id")
+    val doctor_Id: Int?
 ):Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readString(),
@@ -38,13 +40,14 @@ data class Doctor(
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
-        parcel.readString()
+        parcel.readString(),
+        parcel.readValue(Int::class.java.classLoader) as? Int
     ) {
     }
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeString(nombre)
-        parcel.writeString(id_persona)
+        parcel.writeString(persona_id)
         parcel.writeString(materno)
         parcel.writeString(paterno)
         parcel.writeString(genero)
@@ -52,10 +55,15 @@ data class Doctor(
         parcel.writeString(ci)
         parcel.writeString(id_especialidad)
         parcel.writeString(password)
+        parcel.writeValue(doctor_Id)
     }
 
     override fun describeContents(): Int {
         return 0
+    }
+
+    override fun toString(): String {
+        return "Doctor(nombre=$nombre, id_persona=$persona_id, materno=$materno, paterno=$paterno, genero=$genero, tipo=$tipo, ci=$ci, id_especialidad=$id_especialidad, password=$password, doctorId=$doctor_Id)"
     }
 
     companion object CREATOR : Parcelable.Creator<Doctor> {

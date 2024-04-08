@@ -137,15 +137,18 @@ class MainActivity : AppCompatActivity() {
                             // Iterar sobre los usuarios y realizar operaciones necesarias
                             if(usuarios.size > 0){
                                 Log.i("Morga","Ingresa Aqui")
-                                val doctor = Doctor(usuarios[0].materno,
-                                    usuarios[0].genero,
-                                    usuarios[0].paterno,
-                                    usuarios[0].password,
+                                val doctor = Doctor(
                                     usuarios[0].nombre,
+                                    usuarios[0].persona_id,
+                                    usuarios[0].materno,
+                                    usuarios[0].paterno,
+                                    usuarios[0].genero,
+                                    usuarios[0].tipo,
+                                    usuarios[0].ci,
                                     usuarios[0].id_especialidad,
                                     usuarios[0].password,
-                                    usuarios[0].ci,
-                                    usuarios[0].id_persona);
+                                    usuarios[0].doctor_Id
+                                );
                                 val intent = Intent(this, MenuSlideCon::class.java)
                                 intent.putExtra("pDoctor", doctor)
                                 intent.putExtra("tipoUsuario", TipoPersona)

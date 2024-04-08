@@ -15,6 +15,11 @@ class GlobalVariables {
         var UriConsultarDatosPersonales: String = "http://192.168.1.211/BackProyectoDental/consultarDatosPersonales.php"
         var UriListarEspecialidades: String = "http://192.168.1.211/BackProyectoDental/listaEspecialidades.php"
         var UriDoctorHorarioEspecialidad: String = "http://192.168.1.211/BackProyectoDental/especialidadDoctorHorarioOri.php"
+        var UriListaPacientesDoctor: String = "http://192.168.1.211/BackProyectoDental/listaPacientesDoctor.php"
+        var UriListaEspecialidadesIdDoctor: String = "http://192.168.1.211/BackProyectoDental/listaEspecialidadesIdDoctor.php"
+        var UriSeleccionarSiHayPago: String = "http://192.168.1.211/BackProyectoDental/seleccionarSiHayPago.php"
+        var UriAdicionarFechaPago: String = "http://192.168.1.211/BackProyectoDental/adicionarFechaPago.php"
+
     }
     fun obtenerFechaActual(): String {
         val formato = SimpleDateFormat("dd/MM/yyyy")

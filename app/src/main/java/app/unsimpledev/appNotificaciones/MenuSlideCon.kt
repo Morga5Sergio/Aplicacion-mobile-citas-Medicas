@@ -24,6 +24,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
     private lateinit var toogle: ActionBarDrawerToggle
     private var id_persona: String? = null
     private var pTipoPersona: String? = null
+    private var usuario: Usuario? = null
     //private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,12 +37,14 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
         val intent = intent
 
         // Obtener el objeto Usuario del Intent
-        val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
+
         val pDoctor: Doctor? = intent.getParcelableExtra("pDoctor")
         pTipoPersona = intent.getStringExtra("tipoUsuario")
-        Log.i("MorgaGaryS", " REcibe" +  usuario)
+
 
         if(pTipoPersona.equals("paciente")){
+            val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
+            Log.i("MorgaGaryS", " REcibe" +  usuario)
             val nombreCompleto = usuario!!.nombre + " " + usuario.paterno + " " + usuario.materno
             val cedulaIdentidad = usuario!!.ci +" "
             val mySharedPreferences = MySharedPreferences(this)
@@ -90,6 +93,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
             menu.findItem(R.id.listaPacientes)?.isVisible = true
             menu.findItem(R.id.historialPago)?.isVisible = true
             menu.findItem(R.id.registroCitas)?.isVisible = true
+            menu.findItem(R.id.registroPago)?.isVisible = true
 
             menu.findItem(R.id.home)?.isVisible = false
             menu.findItem(R.id.update_datos)?.isVisible = false
@@ -150,6 +154,11 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
                     val bundle = Bundle()
                     bundle.putParcelable("DatosDoctor", pDoctor)
                     replaceFragment(AdicionarPacienteFragment(), it.title.toString(), bundle)
+                }
+                R.id.registroPago -> {
+                    val bundle = Bundle()
+                    bundle.putParcelable("DatosDoctor", pDoctor)
+                    replaceFragment(RegistroPagoFragment(), it.title.toString(), bundle)
                 }
                 R.id.closeApp -> cerraSesion()
 

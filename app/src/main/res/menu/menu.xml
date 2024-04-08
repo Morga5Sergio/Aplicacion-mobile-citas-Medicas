@@ -30,6 +30,10 @@
              android:icon="@drawable/list_cita_morga"
              android:title="Lista de Pacientes"/>
 
+        <item
+            android:id="@+id/registroPago"
+            android:icon="@drawable/ic_pago_24"
+            android:title="Registro de pago"/>
          <item
              android:id="@+id/historialPago"
              android:icon="@drawable/list_cita_morga"
