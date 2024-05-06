@@ -10,6 +10,14 @@
     android:paddingRight="16dp"
     android:paddingTop="16dp"
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
+    <TextView
+        android:id="@+id/nombre_pacient_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Paciente: "
+        android:textColor="@color/md_theme_dark_background">
+
+    </TextView>
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="match_parent"
@@ -19,6 +27,17 @@
         android:src="@drawable/consultorio"/>
 </LinearLayout>
 
+
+<!--<ImageView
+android:id="@+id/imageView"
+android:layout_width="140dp"
+android:layout_height="130dp"
+android:paddingTop="8dp"
+android:layout_marginLeft="120dp"
+android:paddingBottom="8dp"
+android:src="@mipmap/icono_header_foreground"
+android:scaleType="fitXY"
+    />-->
 
 
 <!--

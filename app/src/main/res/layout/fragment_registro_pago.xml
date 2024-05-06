@@ -1,17 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragmentos.RegistroPagoFragment">
+    tools:context=".fragmentos.RegistroPagoFragment">-->
 
     <!-- TODO: Update blank fragment layout -->
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<!--    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">-->
+
+<!--<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">-->
+    <ScrollView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:layout_marginTop="85dp"
-        android:padding="16dp">
+        android:layout_marginTop="60dp"
+        tools:context=".fragmentos.RegistroPagoFragment">
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
@@ -47,12 +63,10 @@
             android:layout_height="1dp"
             android:background="@android:color/darker_gray"/>
 
-
         <androidx.cardview.widget.CardView
             android:id="@+id/cardMontoPagar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            >
+            android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -60,6 +74,7 @@
                 android:orientation="vertical"
                 android:gravity="center">
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/idMontoPagarCaja"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Monto a pagar">
@@ -110,8 +125,6 @@
 
         </androidx.cardview.widget.CardView>
 
-       <!-- -->
-
         <Button
             android:id="@+id/buttonRegistrarPago"
             android:layout_width="match_parent"
@@ -119,6 +132,84 @@
             android:text="Registrar Pago"
             android:layout_marginTop="16dp"/>
 
-    </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/idReciclerPagos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp">
+        </androidx.recyclerview.widget.RecyclerView>
 
-</FrameLayout>
+
+            <TextView
+                android:id="@+id/txtTotalpagov"
+                android:layout_marginTop="10dp"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:text="  TOTAL PAGO : "
+                android:textColor="@color/md_theme_dark_background"
+                android:hint=""
+                />
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardMontoPagarCuota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/cajaId"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="A cuenta">
+                    <EditText
+                        android:id="@+id/editTextACuentaCuota"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint=""
+                        android:inputType="numberDecimal"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Debe">
+                    <EditText
+                        android:id="@+id/editTextDebeCuota"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint=""
+                        android:inputType="numberDecimal"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Fecha del Pago">
+                    <EditText
+                        android:id="@+id/editFechaActualCuota"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint=""
+                        android:focusable="false"
+                        />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <Button
+            android:id="@+id/buttonRegistrarPagoCuota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registrar Cuota Pago"
+            android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</ScrollView>
+<!--
+</FrameLayout>-->

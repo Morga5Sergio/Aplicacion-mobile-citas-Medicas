@@ -7,7 +7,9 @@ import com.google.gson.annotations.SerializedName
 data class SeleccionaSiHayPago (
     @SerializedName("arrListPagopaciente")
     val arrListPagopaciente: List<listaPagoPaciente>,
-    val longitud: Int
+    val longitud: Int,
+    val sumaACuenta: Int,
+    val verificarTerminoPago: String,
 )
 data class listaPagoPaciente(
     @SerializedName("id_paciente_pago")
@@ -27,7 +29,15 @@ data class listaPagoPaciente(
     @SerializedName("monto")
     val monto: String?,
     @SerializedName("fecha_pago")
-    val fecha_pago: String?
+    val fecha_pago: String?,
+    @SerializedName("id_pago")
+    val idPago: Int?,
+    @SerializedName("a_cuenta")
+    val aCuenta: String?,
+    @SerializedName("debe")
+    val debe: String?,
+    @SerializedName("fecha_pago_debe")
+    val fechaPagoDebe: String?,
 ): Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readValue(Int::class.java.classLoader) as? Int,
@@ -37,6 +47,10 @@ data class listaPagoPaciente(
         parcel.readValue(Int::class.java.classLoader) as? Int,
         parcel.readValue(Int::class.java.classLoader) as? Int,
         parcel.readValue(Int::class.java.classLoader) as? Int,
+        parcel.readString(),
+        parcel.readString(),
+        parcel.readValue(Int::class.java.classLoader) as? Int,
+        parcel.readString(),
         parcel.readString(),
         parcel.readString()
     ) {
@@ -51,7 +65,10 @@ data class listaPagoPaciente(
         parcel.writeValue(doctorId)
         parcel.writeValue(idEspecialidad)
         parcel.writeString(monto)
-        parcel.writeString(fecha_pago)
+        parcel.writeValue(idPago)
+        parcel.writeString(aCuenta)
+        parcel.writeString(debe)
+        parcel.writeString(fechaPagoDebe)
     }
 
     override fun describeContents(): Int {
@@ -59,8 +76,9 @@ data class listaPagoPaciente(
     }
 
     override fun toString(): String {
-        return "listaPagoPaciente(idPacientePago=$idPacientePago, idPersonaPaciente=$idPersonaPaciente, idPaciente=$idPaciente, idDoctorPago=$idDoctorPago, id_persona_doctor=$id_persona_doctor, doctorId=$doctorId, idEspecialidad=$idEspecialidad, monto=$monto, fecha_pago=$fecha_pago)"
+        return "listaPagoPaciente(idPacientePago=$idPacientePago, idPersonaPaciente=$idPersonaPaciente, idPaciente=$idPaciente, idDoctorPago=$idDoctorPago, id_persona_doctor=$id_persona_doctor, doctorId=$doctorId, idEspecialidad=$idEspecialidad, monto=$monto, fecha_pago=$fecha_pago, idPago=$idPago, aCuenta=$aCuenta, debe=$debe, fechaPagoDebe=$fechaPagoDebe)"
     }
+
 
     companion object CREATOR : Parcelable.Creator<listaPagoPaciente> {
         override fun createFromParcel(parcel: Parcel): listaPagoPaciente {

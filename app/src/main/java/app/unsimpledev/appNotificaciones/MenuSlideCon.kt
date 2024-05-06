@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.widget.Toolbar
@@ -17,7 +18,7 @@ import com.google.android.material.navigation.NavigationView
 import app.unsimpledev.appNotificaciones.fragmentos.*
 import app.unsimpledev.appNotificaciones.respuestasHttp.Doctor
 import app.unsimpledev.appNotificaciones.utilidades.MySharedPreferences
-
+//import kotlinx.android.synthetic.main.nav_header_main.view.*
 class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var drawer: DrawerLayout
@@ -25,6 +26,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
     private var id_persona: String? = null
     private var pTipoPersona: String? = null
     private var usuario: Usuario? = null
+    private var nombreCompleto: String? = null
     //private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,16 +42,17 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
 
         val pDoctor: Doctor? = intent.getParcelableExtra("pDoctor")
         pTipoPersona = intent.getStringExtra("tipoUsuario")
-
+        Log.i("AAAAAA", " ==> TipoPersona==>  " + pTipoPersona);
 
         if(pTipoPersona.equals("paciente")){
-            val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
+            //val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
+            usuario = intent.getParcelableExtra("claveUsu")
             Log.i("MorgaGaryS", " REcibe" +  usuario)
-            val nombreCompleto = usuario!!.nombre + " " + usuario.paterno + " " + usuario.materno
+            nombreCompleto = usuario!!.nombre + " " + usuario!!.paterno + " " + usuario!!.materno
             val cedulaIdentidad = usuario!!.ci +" "
             val mySharedPreferences = MySharedPreferences(this)
 
-            mySharedPreferences.saveString("nombreUsuario", nombreCompleto)
+            mySharedPreferences.saveString("nombreUsuario", nombreCompleto!!)
             mySharedPreferences.saveString("cedulaIdentidad", cedulaIdentidad)
             id_persona = usuario!!.id_persona;
             mySharedPreferences.saveString("idPersona", id_persona!!)
@@ -69,6 +72,8 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
         //navController = Navigation.findNavController(this, R.id.)
 
         val navigationView:NavigationView = findViewById(R.id.nav_view)
+        val headerView = navigationView.getHeaderView(0)
+        //val headerView = navigationView.inflateHeaderView(R.layout.nav_header_main)
         // Establecer el fragmento por defecto
         supportFragmentManager.beginTransaction()
             .replace(R.id.frameLayout,InicioFragment())
@@ -78,6 +83,9 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
         // Nuevo
         val menu = navigationView.menu
 
+        // headerView.context.R.id.nombre_pacient_id).text = "¡Hola, mundo!"
+        val textViewHeaderTitle = headerView.findViewById<TextView>(R.id.nombre_pacient_id)
+        textViewHeaderTitle.setText(nombreCompleto)
         if(pTipoPersona.equals("paciente")){
             menu.findItem(R.id.home)?.isVisible = true
             menu.findItem(R.id.update_datos)?.isVisible = true
@@ -88,12 +96,15 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
             menu.findItem(R.id.listaPacientes)?.isVisible = false
             menu.findItem(R.id.historialPago)?.isVisible = false
             menu.findItem(R.id.registroCitas)?.isVisible = false
+            menu.findItem(R.id.registroPago)?.isVisible = false
+            menu.findItem(R.id.enviarNotificacion)?.isVisible = false
         }else {
             // TODO DOCTOR
             menu.findItem(R.id.listaPacientes)?.isVisible = true
-            menu.findItem(R.id.historialPago)?.isVisible = true
+            menu.findItem(R.id.historialPago)?.isVisible = false
             menu.findItem(R.id.registroCitas)?.isVisible = true
             menu.findItem(R.id.registroPago)?.isVisible = true
+            menu.findItem(R.id.enviarNotificacion)?.isVisible = true
 
             menu.findItem(R.id.home)?.isVisible = false
             menu.findItem(R.id.update_datos)?.isVisible = false
@@ -159,6 +170,11 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
                     val bundle = Bundle()
                     bundle.putParcelable("DatosDoctor", pDoctor)
                     replaceFragment(RegistroPagoFragment(), it.title.toString(), bundle)
+                }
+                R.id.enviarNotificacion -> {
+                    val bundle = Bundle()
+                    bundle.putParcelable("DatosDoctor", pDoctor)
+                    replaceFragment(EnvioNotificacionFragment(), it.title.toString(), bundle)
                 }
                 R.id.closeApp -> cerraSesion()
 

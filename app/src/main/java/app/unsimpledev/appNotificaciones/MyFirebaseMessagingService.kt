@@ -7,6 +7,7 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import java.util.concurrent.atomic.AtomicInteger
@@ -40,14 +41,13 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
                     getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
                 notificationManager.createNotificationChannel(channel)
             }
-
                 /*.setContentTitle(data["title"])
                 .setContentText(data["message"])*/
             // Construye la notificación
             val builder = NotificationCompat.Builder(this, "channel_id")
                 .setSmallIcon(R.drawable.icon_afiliado)
                 .setContentTitle("Notificacion Dental")
-                .setContentText("Su pago de cuota de la especialidad ortodoncia vence por favor apersonece en pagar")
+                .setContentText(data["message"])
                 .setStyle(NotificationCompat.BigTextStyle().bigText(data["message"]))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true) // Cierra la notificación cuando se hace clic en ella
@@ -61,5 +61,14 @@ class MyFirebaseMessagingService: FirebaseMessagingService() {
 
     override fun onNewToken(token: String){
         super.onNewToken(token)
+        // Suscribir al dispositivo a un tema
+        FirebaseMessaging.getInstance().subscribeToTopic("allDevices")
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    println("Suscrito al tema 'allDevices'")
+                } else {
+                    println("Fallo al suscribir al tema: ${task.exception?.message}")
+                }
+            }
     }
 }

@@ -9,8 +9,8 @@ import androidx.recyclerview.widget.RecyclerView
 import app.unsimpledev.appNotificaciones.R
 
 
-class AdaptadorListaPaceintes( private val dataListItem: List<Int>,
-                               private val dataListNombre: List<String>,
+    class AdaptadorListaPaceintes( private val dataListItem: List<Int>,
+                                   private val dataListNombre: List<String>,
                                private val dataListPaterno: List<String>,
                                private val dataListMaterno: List<String>,
                                private val dataListGenero: List<String>

@@ -70,7 +70,7 @@ class UpdateFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_update, container, false)
 
         val usuarioRecibido = arguments?.getParcelable<Usuario>("DatosActu")
-
+        Log.i("Morga", " ==> DAtos" + usuarioRecibido );
         requestQueue = Volley.newRequestQueue(requireContext())
         // Obtener una referencia al botón desde el diseño inflado
         botonUpdate = view.findViewById(R.id.btnRegistro)

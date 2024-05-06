@@ -2,9 +2,12 @@ package app.unsimpledev.appNotificaciones
 
 import Usuario
 import UsuarioResponse
+import android.app.Notification
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.textclassifier.ConversationActions.Message
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts.*
 import androidx.appcompat.app.AppCompatActivity
 import com.android.volley.Request
@@ -20,9 +23,23 @@ import app.unsimpledev.appNotificaciones.respuestasHttp.Doctor
 import app.unsimpledev.appNotificaciones.respuestasHttp.DoctorResponse
 import app.unsimpledev.appNotificaciones.utilidades.GlobalVariables
 import app.unsimpledev.appNotificaciones.utilidades.MySharedPreferences
+import com.google.android.gms.tasks.OnCompleteListener
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.messaging.RemoteMessage
 import org.json.JSONObject
 
+
+import java.io.IOException
+
+import com.google.firebase.ktx.Firebase
+import com.google.firebase.messaging.ktx.messaging
+import com.google.firebase.messaging.ktx.remoteMessage
+import kotlin.collections.HashMap
+//import com.google.firebase.messaging.Notification
+//import com.google.firebase.messaging.ktx.Message
 class MainActivity : AppCompatActivity() {
 
     private val cameraPermission = android.Manifest.permission.CAMERA
@@ -50,12 +67,15 @@ class MainActivity : AppCompatActivity() {
         val mySharedPreferences = MySharedPreferences(this)
         binding.buttonOpenScanner.setOnClickListener {
             /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/
-            val snackbar2 = Snackbar.make(it, "Registrara Usuario", 1500)
+            sendNotification()
+            //sendNotificationToTopic()
+            val snackbar2 = Snackbar.make(it, "Se envio la notificacion", 1500)
             snackbar2.show()
         }
 
         //binding.switch1.isChecked = true
         TipoPersona = "doctor"
+        // TODO CAMBIAR a un combo
         binding.switch1.setOnCheckedChangeListener { buttonView, isChecked ->
             if (isChecked) {
                 binding.switch1.setText("Doctor")
@@ -83,7 +103,8 @@ class MainActivity : AppCompatActivity() {
                     put("id", codigo)
                     put("tipo", TipoPersona)
                 }
-
+                // binding.textoId.setText(" Json => " + jsonUsuario + "  ==> url " + url)
+                binding.textoId.setText("")
                 if(TipoPersona.equals("paciente")){
                     val jsonObjectRequest = JsonObjectRequest(
                         Request.Method.POST, url, jsonUsuario,
@@ -120,6 +141,7 @@ class MainActivity : AppCompatActivity() {
                             }
                         },
                         { error ->
+                            Toast.makeText(this,"Error mensaje==> " +error.message.toString(), Toast.LENGTH_LONG).show()
                             println("Error: ${error.message}")
                         }
                     )
@@ -159,6 +181,7 @@ class MainActivity : AppCompatActivity() {
                             }
                         },
                         { error ->
+                            Toast.makeText(this,"Error mensaje==> " +error.message.toString(), Toast.LENGTH_LONG).show()
                             println("Error: ${error.message}")
                         }
                     )
@@ -175,6 +198,67 @@ class MainActivity : AppCompatActivity() {
 
     }
 
+    private fun sendNotification() {
+        /*val fcm = FirebaseMessaging.getInstance()
+        fcm.send(RemoteMessage.Builder("295491659462" + "@fcm.googleapis.com")
+            .setMessageId(System.currentTimeMillis().toString())
+            .addData("title", "Título de la Notificación")
+            .addData("body", "Cuerpo de la Notificación")
+            .build())*/
+
+        val message = RemoteMessage.Builder("/topics/all")
+            .setMessageId(System.currentTimeMillis().toString())
+            .addData("title", "Título de la Notificación")
+            .addData("body", "Cuerpo de la Notificación")
+            .build()
+
+        FirebaseMessaging.getInstance().send(message)
+    }
+
+
+    private fun sendNotificationToTopic() {
+        val message = RemoteMessage.Builder("allDevices")
+            .setData(mapOf("message" to "This is a notification message"))
+            .build()
+
+        try {
+            FirebaseMessaging.getInstance().send(message)
+            println("Notificación enviada con éxito al tema 'allDevices'")
+        } catch (e: Exception) {
+            println("Fallo al enviar la notificación al tema: ${e.message}")
+        }
+    }
+    /*private fun sendNotificationToTopic2() {
+        val serverKey = "YOUR_SERVER_KEY"
+        val topic = "allDevices"
+        val url = "https://fcm.googleapis.com/v1/projects/PROJECT_ID/messages:send"
+
+        val message = NotificationMessage(
+            MessageData("This is a notification message"),
+            "/topics/$topic"
+        )
+
+        val json = Gson().toJson(message)
+
+        val requestBody = RequestBody.create(MediaType.parse("application/json"), json)
+
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("Authorization", "Bearer $serverKey")
+            .post(requestBody)
+            .build()
+
+        val client = OkHttpClient()
+        client.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                println("Fallo al enviar la notificación: ${e.message}")
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                println("Notificación enviada con éxito al tema 'allDevices'")
+            }
+        })
+    }*/
     private fun requestCameraAndStart() {
         if (isPermissionGranted(cameraPermission)) {
             startCamera()
@@ -207,3 +291,6 @@ class MainActivity : AppCompatActivity() {
         ScannerActivity.startScanner(this)
     }
 }
+
+data class NotificationMessage(val message: MessageData, val topic: String)
+data class MessageData(val notification: String)

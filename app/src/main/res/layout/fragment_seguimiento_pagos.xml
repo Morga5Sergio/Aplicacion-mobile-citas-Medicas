@@ -22,24 +22,31 @@
             android:layout_marginBottom="5dp"
             android:layout_marginTop="100dp"
             android:textStyle="bold" />
+
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-            <Spinner
-                android:id="@+id/idSpinnerEstadoCivil"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/vIdDoctor"
                 android:layout_width="200dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="20dp"
-                android:autofillHints="sexo"
-                android:tooltipText="Sexo"></Spinner>
+                android:hint="Selecciona una opción">
+            <Spinner
+                android:id="@+id/spinner_doctor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
             <TextView
                 android:id="@+id/idMontoTotal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:layout_marginLeft="30dp"
-                android:text=" Monto total : 500"
+                android:text="Monto Total"
                 android:textSize="15sp"
                 android:layout_marginBottom="5dp"
                 android:textStyle="bold" />
@@ -49,15 +56,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/vIdEspecialidad"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:hint="Selecciona una opción">
+                <Spinner
+                    android:id="@+id/spinner_especialidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </com.google.android.material.textfield.TextInputLayout>
             <TextView
                 android:id="@+id/idAcuenta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text=" A cuenta:      300"
+                android:text=" A cuenta: "
                 android:textSize="15sp"
-                android:layout_marginLeft="252dp"
+                android:layout_marginLeft="30dp"
                 android:layout_marginBottom="5dp"
                 android:textStyle="bold" />
 
@@ -71,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text=" Debe:             200"
+                android:text=" Debe: "
                 android:layout_marginLeft="252dp"
                 android:textSize="15sp"
                 android:layout_marginBottom="5dp"
@@ -97,6 +114,28 @@
             android:layout_gravity="center"
             >
             <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginRight="10dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="35dp"
+                        android:background="@drawable/custom_mensaje_historial"
+                        android:text="Lista de Pago"
+                        android:textSize="14dp"
+                        android:layout_marginRight="20dp"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+            <!--<LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -154,7 +193,7 @@
                         android:layout_gravity="center"
                         />
                 </LinearLayout>
-            </LinearLayout>
+            </LinearLayout>-->
         </androidx.cardview.widget.CardView>
 
         <androidx.recyclerview.widget.RecyclerView

@@ -43,6 +43,11 @@
              android:id="@+id/registroCitas"
              android:icon="@drawable/registro_paciente"
              android:title="Registrar Paciente"/>
+
+        <item
+             android:id="@+id/enviarNotificacion"
+             android:icon="@drawable/send_notificacion"
+             android:title="Enviar Notificacion"/>
          <item
              android:id="@+id/closeApp"
              android:icon="@drawable/cerrrar_vec"

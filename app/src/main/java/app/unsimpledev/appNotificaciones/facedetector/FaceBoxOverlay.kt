@@ -58,13 +58,13 @@ open class FaceBoxOverlay(context: Context?, attrs: AttributeSet?) : View(contex
         synchronized(lock) { faceBoxes.add(faceBox) }
     }
 
-    override fun onDraw(canvas: Canvas?) {
+  /*  override fun onDraw(canvas: Canvas?) {
         super.onDraw(canvas)
         synchronized(lock) {
             for (graphic in faceBoxes) {
                 graphic.draw(canvas)
             }
         }
-    }
+    }*/
 
 }
