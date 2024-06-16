@@ -42,7 +42,7 @@
             android:layout_marginTop="5dp"
             android:textStyle="bold" />
 
-        <androidx.cardview.widget.CardView
+        <!--<androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -141,11 +141,11 @@
                         android:textSize="10dp"
                         android:background="@drawable/custom_mensaje_historial"
                         />
-                    <!--android:background="@drawable/s"-->
+                    &lt;!&ndash;android:background="@drawable/s"&ndash;&gt;
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
-
+-->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/idReciclerHistorial"
             android:layout_width="match_parent"

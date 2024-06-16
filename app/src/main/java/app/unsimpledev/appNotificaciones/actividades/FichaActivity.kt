@@ -9,15 +9,15 @@ import android.os.Bundle
 import android.os.Environment
 import android.util.Log
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import app.unsimpledev.appNotificaciones.MainActivity
 import com.android.volley.Request
 import com.android.volley.RequestQueue
 import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
-import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
-import app.unsimpledev.appNotificaciones.MenuSlideCon
 import app.unsimpledev.appNotificaciones.PdfVista
 import app.unsimpledev.appNotificaciones.databinding.ActivityFichaBinding
 import app.unsimpledev.appNotificaciones.respuestasHttp.MensajeRespuesta
@@ -256,23 +256,6 @@ class FichaActivity : AppCompatActivity() {
         val content4 = "Paciente " + pNombreUsuario + " "
         canvas.drawText(content4, 40f, 180f, contentPaint4)
 
-
-       /* val titulo = TextPaint()
-        val descripcion = TextPaint()
-
-        val paginaInfo = PdfDocument.PageInfo.Builder(816, 1854, 1).create()
-        val pagina1 = pdfDocument.startPage(paginaInfo)
-
-        val canvas = pagina1.canvas
-
-        titulo.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD )
-        titulo.textSize = 20f
-        canvas.drawText("sdfsdfdsfsdfsdfdf", 10f, 150f, titulo)
-
-        descripcion.typeface = Typeface.defaultFromStyle(Typeface.NORMAL)
-        descripcion.textSize = 14f
-        canvas.drawText("Loremfsdfdsfdsf sdfsdfsdf sdfsdfsdfsd sdfsdfsdfds", 10f, 150f, titulo)
-*/
         pdfDocument.finishPage(page)
 
         val file = File(Environment.getExternalStorageDirectory(), "Archivo.pdf")
@@ -313,6 +296,30 @@ class FichaActivity : AppCompatActivity() {
         return formato.format(fecha)
     }
 
+    override fun onBackPressed() {
+        // Aquí puedes manejar el evento del botón "Atrás".
+        // Por ejemplo, mostrar un diálogo de confirmación.
+        // TODO Ir al MenuPrincial
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Salir")
+            .setMessage("¿Usted ya saco una Ficha Medica, Desea salir de la App?")
+            .setPositiveButton("Sí") { _, _ ->
+                // Si el usuario confirma, puedes llamar a super.onBackPressed()
+                // para que se comporte como normalmente lo haría.
+                super.onBackPressed()
+                // Crear un Intent para ir a SecondActivity
+                val intent = Intent(this, MainActivity::class.java)
+                // Agregar banderas para limpiar la pila de actividades
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                // Iniciar la actividad con el Intent
+                startActivity(intent)
+
+            }
+            .setNegativeButton("No", null)
+            .create()
+
+        dialog.show()
+    }
     /*private fun PDFVisualizador(){
         // Nombre del archivo PDF
         val fileName = "sample_pdf.pdf"

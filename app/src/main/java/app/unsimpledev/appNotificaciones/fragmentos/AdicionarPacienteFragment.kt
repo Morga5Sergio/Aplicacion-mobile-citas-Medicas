@@ -35,8 +35,7 @@ class AdicionarPacienteFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
-
-    private lateinit var botonRegistro: Button;
+    private lateinit var botonRegistro: Button
     private lateinit var vSexo: EditText
     lateinit var vNombre: EditText
     private lateinit var vMaterno: EditText

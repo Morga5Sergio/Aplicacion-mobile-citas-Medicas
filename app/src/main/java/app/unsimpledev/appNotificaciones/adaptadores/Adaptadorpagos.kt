@@ -26,7 +26,7 @@ class Adaptadorpagos(private val arrItem: List<String>,
         val itemFicha = arrNroFecha[position]
         val itemNombreAfiliado = arrPago[position]
         holder.textNro.text = arrItem[position]
-        holder.textNroFecha.text = arrNroFecha[position]
+        // holder.textNroFecha.text = arrNroFecha[position]
         holder.textPago.text = arrPago[position]
     }
 
@@ -38,7 +38,7 @@ class Adaptadorpagos(private val arrItem: List<String>,
     inner class ViewHolderDatosCitaHistorial(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         val textNro: TextView = itemView.findViewById(R.id.idNroPago)
-        val textNroFecha: TextView = itemView.findViewById(R.id.idFecha)
+        //val textNroFecha: TextView = itemView.findViewById(R.id.idFechaPago)
         val textPago: TextView = itemView.findViewById(R.id.idPago)
 
 

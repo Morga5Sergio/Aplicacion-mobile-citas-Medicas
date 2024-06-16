@@ -1,19 +1,12 @@
 package app.unsimpledev.appNotificaciones.adaptadores
 
-import android.content.Context
-import android.content.Intent
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import app.unsimpledev.appNotificaciones.R
-import app.unsimpledev.appNotificaciones.actividades.FichaActivity
-
-
 class AdaptadorHistorialMedico(private val arrItem: List<String>,
                                private val arrNroFicha: List<String>,
                                private val arrNombreAFILIADO: List<String>,
@@ -53,13 +46,11 @@ class AdaptadorHistorialMedico(private val arrItem: List<String>,
 
     inner class ViewHolderDatosCitaHistorial(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
-        val textNro: TextView = itemView.findViewById(R.id.idNro)
-        val textNroFicha: TextView = itemView.findViewById(R.id.idNroFicha)
-        val textIdAfiliado: TextView = itemView.findViewById(R.id.idAfiliado)
-        val textIdMedico: TextView = itemView.findViewById(R.id.idMedico)
-        val textIdFecha: TextView = itemView.findViewById(R.id.idFecha)
+        val textNro: TextView = itemView.findViewById(R.id.txtNumeralGet)
+        val textNroFicha: TextView = itemView.findViewById(R.id.txtFichaMedicaG)
+        val textIdAfiliado: TextView = itemView.findViewById(R.id.cTextNomEspecialidad)
+        val textIdMedico: TextView = itemView.findViewById(R.id.txtNomMedico)
+        val textIdFecha: TextView = itemView.findViewById(R.id.txt_Fecha)
         //private val context: Context = itemView.context
-
-
     }
 }
