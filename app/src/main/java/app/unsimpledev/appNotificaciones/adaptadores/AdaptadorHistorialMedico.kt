@@ -7,8 +7,8 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import app.unsimpledev.appNotificaciones.R
-class AdaptadorHistorialMedico(private val arrItem: List<String>,
-                               private val arrNroFicha: List<String>,
+class AdaptadorHistorialMedico(private val arrItem: MutableList<Int>,
+                               private val arrNroFicha: MutableList<Int>,
                                private val arrNombreAFILIADO: List<String>,
                                private val arrNombreMedico: List<String>,
                                private val arrFecha: List<String>
@@ -28,8 +28,8 @@ class AdaptadorHistorialMedico(private val arrItem: List<String>,
         val itemNombreMedico = arrNombreMedico[position]
         val itemFecha = arrFecha[position]
 
-        holder.textNro.text = arrItem[position]
-        holder.textNroFicha.text = arrNroFicha[position]
+        holder.textNro.text = arrItem[position].toString()
+        holder.textNroFicha.text = arrNroFicha[position].toString()
         holder.textIdAfiliado.text = arrNombreAFILIADO[position]
         holder.textIdMedico.text = arrNombreMedico[position]
         holder.textIdFecha.text = arrFecha[position]
