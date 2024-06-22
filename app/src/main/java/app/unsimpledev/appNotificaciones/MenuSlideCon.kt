@@ -18,7 +18,6 @@ import com.google.android.material.navigation.NavigationView
 import app.unsimpledev.appNotificaciones.fragmentos.*
 import app.unsimpledev.appNotificaciones.respuestasHttp.Doctor
 import app.unsimpledev.appNotificaciones.utilidades.MySharedPreferences
-//import kotlinx.android.synthetic.main.nav_header_main.view.*
 class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var drawer: DrawerLayout
@@ -45,7 +44,6 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
         Log.i("AAAAAA", " ==> TipoPersona==>  " + pTipoPersona);
 
         if(pTipoPersona.equals("paciente")){
-            //val usuario: Usuario? = intent.getParcelableExtra("claveUsu")
             usuario = intent.getParcelableExtra("claveUsu")
             Log.i("MorgaGaryS", " REcibe" +  usuario)
             nombreCompleto = usuario!!.nombre + " " + usuario!!.paterno + " " + usuario!!.materno
@@ -113,9 +111,6 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
             menu.findItem(R.id.historyDental)?.isVisible = false
         }
 
-
-
-        // navigationView.setNavigationItemSelectedListener(this)
         navigationView.setNavigationItemSelectedListener{
             when(it.itemId){
                 R.id.home -> {
