@@ -39,6 +39,7 @@ class FichaActivity : AppCompatActivity() {
     private var pNombreMedico: String? = null
     private var pHorario: String? = null
     private var pIdPersona: String? = null
+    private var pIdPaciente: Int? = null
     private var vNumeroFicha: Int? = null
     private var vFechaActualServidor: String? = null
     private var valorFicha: String? = null
@@ -65,13 +66,14 @@ class FichaActivity : AppCompatActivity() {
         val mySharedPreferences = MySharedPreferences(context = this)
         vFechaActualServidor = intent.getStringExtra("fechaActualServidor");
         vNumeroFicha = intent.getIntExtra("vNroFicha", 0)
+        Log.i("GAryMORGAS", " ===>NumeroDeFicha==> " + vNumeroFicha)
         val vNumeroFichaRestada =  vNumeroFicha!! -1;
         //val Ficha= vNumeroFicha!!.toInt() -1
         valorFicha = evaluarValor(vNumeroFicha!!.toInt())
         pNombreUsuario = mySharedPreferences.getString("nombreUsuario", "Paola Quispe")
         cedulaIdentidad = mySharedPreferences.getString("cedulaIdentidad", "11111111")
         pNombreEspecialidad = mySharedPreferences.getString("nombre_especialidad", "Especialida CLinica")
-        pIdPersona = mySharedPreferences.getString("idPersona", "")
+        pIdPaciente = mySharedPreferences.getInt("idPaciente", 0)
         Log.i("ValorDeSharedDoctor" , " idDoctor==> " + pIdDoctor);
         Log.i("ValorDeSharedPreference" , " username ==> " + pNombreUsuario + " ==> NombreEspecialidad " + pNombreEspecialidad);
         Log.i("Datos ", " ==>pNombreMedico  " + pNombreMedico + " pDia " + pDia + " phorario " + pHorario );
@@ -84,7 +86,7 @@ class FichaActivity : AppCompatActivity() {
             generarPDF()
         }
         SeteoDeDatos()
-        guardarCitaMedica(pIdPersona!!.toInt(), pIdDoctor!!.toInt(), pFechaActual!!,pHorario!!, valorFicha!!.toInt())
+        guardarCitaMedica(pIdPaciente!!, pIdDoctor!!.toInt(), pFechaActual!!,pHorario!!, valorFicha!!.toInt())
         ActualizacionFicha(pIdDoctor!!.toInt(),vNumeroFichaRestada,  )
 
     }
@@ -92,6 +94,7 @@ class FichaActivity : AppCompatActivity() {
     fun guardarCitaMedica(idPaciente: Int, idDoctor: Int, fecha: String, hora: String, nroFicha: Int ){
         var requestQueue: RequestQueue = Volley.newRequestQueue(this);
         val url = GlobalVariables.UriGuardarFichaMedica
+        Log.i("GAryMorga_Ficha", " ===> idPaciente " +idPaciente+ " idDoctor " + idDoctor +" fecha "  + fecha + " hora " +hora  + " nroFicha " +nroFicha    )
         val jsonUsuario = JSONObject().apply {
             put("idPaciente", idPaciente)
             put("idDoctor", idDoctor)

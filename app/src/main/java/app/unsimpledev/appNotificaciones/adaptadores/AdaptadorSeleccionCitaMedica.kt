@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.TextView
+import android.widget.Toast
 import app.unsimpledev.appNotificaciones.R
 import androidx.recyclerview.widget.RecyclerView
 import app.unsimpledev.appNotificaciones.actividades.FichaActivity
@@ -89,28 +90,19 @@ class AdaptadorSeleccionCitaMedica(private val dataListIdDoctor: List<Int>,
             when (v.id) {
                 R.id.btnValidat -> {
                     Log.i("Prueba", "Le da click fasd")
+                    if(vListFichaMedica[adapterPosition] != 0){
+                        val intent = Intent(context, FichaActivity::class.java)
+                        intent.putExtra("nombreMedico", dataList[adapterPosition])
+                        intent.putExtra("dia", diaList[adapterPosition])
+                        intent.putExtra("horario", dataListHorarioManana[adapterPosition])
+                        intent.putExtra("idDoctor", dataListIdDoctor[adapterPosition])
+                        intent.putExtra("fechaActualServidor", vFechaActualServidor)
+                        intent.putExtra("vNroFicha", vListFichaMedica[adapterPosition])
 
-                    val intent = Intent(context, FichaActivity::class.java)
-                    intent.putExtra("nombreMedico", dataList[adapterPosition])
-                    intent.putExtra("dia", diaList[adapterPosition])
-                    intent.putExtra("horario", dataListHorarioManana[adapterPosition])
-                    intent.putExtra("idDoctor", dataListIdDoctor[adapterPosition])
-                    intent.putExtra("fechaActualServidor", vFechaActualServidor)
-                    intent.putExtra("vNroFicha", vListFichaMedica[adapterPosition])
-
-                    context.startActivity(intent)
-
-                    // intent.putExtra("id_especialidad", dataList[adapterPosition])
-                    /*val intent = Intent(context, DetallesActivity::class.java)
-                    intent.putExtra("Nombre", tituloTv.text)
-                    intent.putExtra("IdEspecialidad", getArrayListIdEspecialidad()[adapterPosition])
-                    intent.putExtra("matriculaAfi", getMatricula())
-                    intent.putExtra("nombreAfi", getNombreAfi())
-                    intent.putExtra("nombreEspe", getNombreEspecialidad())
-                    intent.putExtra("longitudBeneficiario", getLongitudBeneficiario().toString())
-                    intent.putExtra("paternoAfi", getPaternoAfi())
-                    intent.putExtra("maternoAfi", getMaternoAfi())
-                    context.startActivity(intent)*/
+                        context.startActivity(intent)
+                    }else {
+                        Toast.makeText(context, " Ya no existen Fichas intentelo mañana", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }

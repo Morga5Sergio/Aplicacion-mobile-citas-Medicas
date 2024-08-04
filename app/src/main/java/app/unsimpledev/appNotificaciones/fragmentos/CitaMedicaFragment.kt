@@ -79,13 +79,12 @@ class CitaMedicaFragment : Fragment() {
     private fun listadoCitasMedicas(idPersona: Int){
 
         var requestQueue: RequestQueue  = Volley.newRequestQueue(context);
-        val url = GlobalVariables.UriListarEspecialidades
         val dataListImagenes: MutableList<Int> = mutableListOf()
         val dataList: MutableList<String> = mutableListOf()
         val dataListEspecialidades: MutableList<String> = mutableListOf()
 
         val jsonObjectRequest = JsonObjectRequest(
-            Request.Method.GET, url, null,
+            Request.Method.GET, GlobalVariables.UriListarEspecialidades, null,
             { response ->
                 val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
                 val vEspecialidades = gson.fromJson(response.toString(), ListaEspecialidades::class.java)

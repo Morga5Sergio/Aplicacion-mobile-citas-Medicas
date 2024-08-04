@@ -30,16 +30,6 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.RemoteMessage
 import org.json.JSONObject
-
-
-import java.io.IOException
-
-import com.google.firebase.ktx.Firebase
-import com.google.firebase.messaging.ktx.messaging
-import com.google.firebase.messaging.ktx.remoteMessage
-import kotlin.collections.HashMap
-//import com.google.firebase.messaging.Notification
-//import com.google.firebase.messaging.ktx.Message
 class MainActivity : AppCompatActivity() {
 
     private val cameraPermission = android.Manifest.permission.CAMERA
@@ -62,8 +52,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         FirebaseApp.initializeApp(this);
         var requestQueue: RequestQueue  = Volley.newRequestQueue(this);
-        val url = GlobalVariables.UriConsultaRegistroLogin
-        val urlDoctor = GlobalVariables.UriConsultaRegistroDoctor
         val mySharedPreferences = MySharedPreferences(this)
         binding.buttonOpenScanner.setOnClickListener {
             /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/
@@ -90,11 +78,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         binding.btnLogin.setOnClickListener {
-            /*this.action = Action.FACE_DETECTION
-            requestCameraAndStart()*/
-            val snackbar = Snackbar.make(it, "Ingrese su código", 1500)
             if(binding.edtUsuario.getText().toString() != ""  ){
-
                 // TODO Consulta de codigo
                 val codigo = binding.edtUsuario.getText().toString()
                 // Se va a guardar en SharedPreference
@@ -107,7 +91,7 @@ class MainActivity : AppCompatActivity() {
                 binding.textoId.setText("")
                 if(TipoPersona.equals("paciente")){
                     val jsonObjectRequest = JsonObjectRequest(
-                        Request.Method.POST, url, jsonUsuario,
+                        Request.Method.POST, GlobalVariables.UriConsultaRegistroLogin, jsonUsuario,
                         { response ->
                             // Manejar la respuesta JSON array
                             val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
@@ -130,7 +114,9 @@ class MainActivity : AppCompatActivity() {
                                     usuarios[0].ci,
                                     usuarios[0].celular,
                                     usuarios[0].telefono,
-                                    usuarios[0].id_persona);
+                                    usuarios[0].id_persona,
+                                    usuarios[0].id_paciente
+                                );
                                 val intent = Intent(this, MenuSlideCon::class.java)
                                 intent.putExtra("claveUsu", usuario_uno)
                                 intent.putExtra("tipoUsuario", TipoPersona)
@@ -147,8 +133,9 @@ class MainActivity : AppCompatActivity() {
                     )
                     requestQueue.add(jsonObjectRequest);
                 }else {
+                    Log.i("gARYmORGA", " ===>tIPO pERSONA ")
                     val jsonObjectRequest = JsonObjectRequest(
-                        Request.Method.POST, urlDoctor, jsonUsuario,
+                        Request.Method.POST, GlobalVariables.UriConsultaRegistroDoctor, jsonUsuario,
                         { response ->
                             // Manejar la respuesta JSON array
                             val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
@@ -188,9 +175,11 @@ class MainActivity : AppCompatActivity() {
                     requestQueue.add(jsonObjectRequest);
                 }
             }else {
+                val snackbar = Snackbar.make(it, "Ingrese su código", 1500)
                 snackbar.show() // Muestra el Snackbar
             }
         }
+
         binding.buttonFaceDetect.setOnClickListener {
             this.action = Action.FACE_DETECTION
             requestCameraAndStart()

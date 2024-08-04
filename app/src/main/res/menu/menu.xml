@@ -43,7 +43,10 @@
              android:id="@+id/registroCitas"
              android:icon="@drawable/registro_paciente"
              android:title="Registrar Paciente"/>
-
+         <item
+             android:id="@+id/registerHistoryPaciente"
+             android:icon="@drawable/history_paciente"
+             android:title="@string/registerHistorialpaciente"/>
         <item
              android:id="@+id/enviarNotificacion"
              android:icon="@drawable/send_notificacion"
@@ -52,6 +55,7 @@
              android:id="@+id/closeApp"
              android:icon="@drawable/cerrrar_vec"
              android:title="@string/closeApp"/>
+
 
 
     </group>

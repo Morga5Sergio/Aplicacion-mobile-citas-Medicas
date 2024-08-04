@@ -35,6 +35,8 @@ data class Usuario(
     val telefono: String?,
     @SerializedName("id_persona")
     val id_persona: String?,
+    @SerializedName("id_paciente")
+    val id_paciente: Int,
 ) :Parcelable{
     constructor(parcel: Parcel) : this(
         parcel.readString(),
@@ -50,6 +52,7 @@ data class Usuario(
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
+        parcel.readInt(),
     ) {
     }
     override fun describeContents(): Int {
@@ -70,10 +73,11 @@ data class Usuario(
         parcel.writeString(celular)
         parcel.writeString(telefono)
         parcel.writeString(id_persona)
+        parcel.writeInt(id_paciente)
     }
 
     override fun toString(): String {
-        return "Usuario(materno=$materno, genero=$genero, paterno=$paterno, password=$password, login=$login, nombre=$nombre, id=$id, direccion=$direccion, correo=$correo, ci=$ci, celular=$celular, telefono=$telefono, id_persona=$id_persona)"
+        return "Usuario(materno=$materno, genero=$genero, paterno=$paterno, password=$password, login=$login, nombre=$nombre, id=$id, direccion=$direccion, correo=$correo, ci=$ci, celular=$celular, telefono=$telefono, id_persona=$id_persona, id_paciente=$id_paciente)"
     }
 
 

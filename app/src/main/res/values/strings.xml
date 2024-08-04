@@ -8,6 +8,7 @@
     <string name="home">Inicio</string>
     <string name="update">Actualizar Datos</string>
     <string name="closeApp">Cerrar sesión</string>
+    <string name="registerHistorialpaciente">Registro Historial Paciente</string>
     <string name="seguimientoPagos">Seguimiento Pagos</string>
     <string name="historyApp">Historial Dental</string>
     <string name="citaDental">Cita Dental</string>

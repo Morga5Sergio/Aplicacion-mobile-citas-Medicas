@@ -26,6 +26,15 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".actividades.SeguimientoPaciente"
+            android:exported="false"
+            android:label="@string/title_activity_ficha"
+            android:theme="@style/AppTheme">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
             android:name=".EnvioNotificacionActivity"
             android:exported="false"
             android:label="@string/title_activity_envio_notificacion"

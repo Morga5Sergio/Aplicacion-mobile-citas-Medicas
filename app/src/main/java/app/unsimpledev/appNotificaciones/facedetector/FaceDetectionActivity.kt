@@ -160,7 +160,8 @@ class FaceDetectionActivity : AppCompatActivity() {
                                     usuarios[0].ci,
                                     usuarios[0].celular,
                                     usuarios[0].telefono,
-                                    usuarios[0].id_persona);
+                                    usuarios[0].id_persona,
+                                    usuarios[0].id_paciente);
                                 val intent = Intent(this, MenuSlideCon::class.java)
                                 intent.putExtra("claveUsu", usuario_uno)
                                 intent.putExtra("tipoUsuario", "paciente")

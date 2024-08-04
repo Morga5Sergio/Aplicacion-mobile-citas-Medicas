@@ -113,10 +113,10 @@ class RegistroPagoFragment : Fragment() {
         vEditpagoDebeCuota = view.findViewById(R.id.editTextDebeCuota)
         vTotalPago = view.findViewById(R.id.txtTotalpagov)
 
-        //  vEditFechaActual =  view.findViewById(R.id.editFechaActual)
 
         requestQueue = Volley.newRequestQueue(context);
         vEditPagoFecha = view.findViewById(R.id.editFechaActualCuota)
+        // sadfasdfsda
         dFecha = view.findViewById(R.id.editFechaActual)
         dFecha.setOnClickListener {
             showDatePickerDialog()
@@ -607,17 +607,6 @@ class RegistroPagoFragment : Fragment() {
                                     vBotonPagoCuota.visibility = View.GONE
                                     recyclerView!!.visibility =  View.GONE
                                     Log.i("GARYMorga", "  vEditTextMontoPagado==> " + vEditTextMontoPagado.text.toString())
-                                    /*vEditTextMontoPagado
-                                    vEditTextACuenta
-                                    vEditTextDebe*/
-
-                                    /*val jsonDoctorAndEspcialidad = JSONObject().apply {
-                                        put("id_paciente", copiaIdPersonaPacienteDoctor!!.toInt())
-                                        put("id_doctor", copiaIdPersonaDoctorId!!.toInt())
-                                        put("monto_pagado", vEditTextMontoPagado.text!!.toInt())
-                                        put("a_cuenta", copiaIdPersonaDoctor!!.toInt())
-                                        put("debe", copiaIdPersonaDoctor!!.toInt())
-                                    }*/
                                 }
                             },
                             { error ->

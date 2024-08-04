@@ -150,12 +150,22 @@
             app:layout_constraintStart_toEndOf="@+id/textFecha"
             app:layout_constraintTop_toBottomOf="@+id/txtNomMedico" />
 
+        <Button
+            android:id="@+id/Registrar_e"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Seguimiento"
+            android:textSize="10dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/guideline4"
+            app:layout_constraintTop_toTopOf="parent"></Button>
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/guideline4"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.98" />
+            app:layout_constraintGuide_percent="0.7" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>
