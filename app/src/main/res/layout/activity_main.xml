@@ -72,6 +72,9 @@
                     android:focusable="false"
                     android:hint="Seleccione Tipo de Usuario"
                     android:importantForAutofill="noExcludeDescendants"
+                    android:inputType="textCapSentences|textNoSuggestions"
+                    android:maxLines="2"
+                    android:singleLine="true"
                     android:popupBackground="@color/icono_header_background"
                     android:textColor="@color/md_theme_dark_background"/>
             </com.google.android.material.textfield.TextInputLayout>

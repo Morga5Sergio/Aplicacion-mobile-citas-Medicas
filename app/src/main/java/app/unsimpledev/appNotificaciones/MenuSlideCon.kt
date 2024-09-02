@@ -151,7 +151,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
                     Log.i("DatosFragment", " PruebaSSSS")
                     replaceFragment(HistorialMedicoFragment(), it.title.toString(), bundle)
                 }
-
+                /** ROL DOCTOR */
                 R.id.listaPacientes -> {
                     val bundle = Bundle()
                     bundle.putParcelable("DatosDoctor", pDoctor)
@@ -162,6 +162,7 @@ class MenuSlideCon : AppCompatActivity() , NavigationView.OnNavigationItemSelect
                     bundle.putParcelable("DatosDoctor", pDoctor)
                     replaceFragment(PagoDentalFragment(), it.title.toString(), bundle)
                 }
+                /**  Adicionar paciente Fragment */
                 R.id.registroCitas -> {
                     val bundle = Bundle()
                     bundle.putParcelable("DatosDoctor", pDoctor)

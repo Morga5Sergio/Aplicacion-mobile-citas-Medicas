@@ -7,6 +7,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -38,8 +39,8 @@ class ListaPacientesFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var urlPacientes: String? = null
-    private var recyclerView: RecyclerView? = null;
-
+    private var recyclerView: RecyclerView? = null
+    private var vTextView: TextView? =null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -54,16 +55,21 @@ class ListaPacientesFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_lista_pacientes, container, false)
-        var requestQueue: RequestQueue = Volley.newRequestQueue(context);
+        Log.i("GaryMorga", " ==> Datos del Doctor")
+        var requestQueue: RequestQueue = Volley.newRequestQueue(context)
         val DatosDoctor = arguments?.getParcelable<Doctor>("DatosDoctor")
         urlPacientes = GlobalVariables.UriListaPacientes
         recyclerView = view.findViewById(R.id.idReciclerListaPacientes)
+        vTextView = view.findViewById(R.id.idNombreDoctor)
+        Log.i("GaryMorga"," Datos ==> " + DatosDoctor!!.nombre + " " + DatosDoctor!!.materno + " "+ DatosDoctor!!.paterno)
+        vTextView!!.setText("Doctor: " +  DatosDoctor!!.nombre + " " + DatosDoctor!!.materno + " "+ DatosDoctor!!.paterno)
         val dataListItem: MutableList<Int> = mutableListOf()
         val dataListNombre: MutableList<String> = mutableListOf()
         val dataListPaterno: MutableList<String> = mutableListOf()
         val dataListMaterno: MutableList<String> = mutableListOf()
         val dataListGenero: MutableList<String> = mutableListOf()
-
+        // DatosDoctor.
+        // Log.i("GaryMorga", " ===> Doctor ")
         val jsonObjectRequest = JsonObjectRequest(
             Request.Method.GET, urlPacientes, null,{
                 response ->
@@ -71,7 +77,7 @@ class ListaPacientesFragment : Fragment() {
                 val vEspecialidades = gson.fromJson(response.toString(), ListaPacientesResponse::class.java)
 
                 vEspecialidades.arrListaPacientes.forEachIndexed { index, listaPacientes ->
-                    dataListItem.add(index)
+                    dataListItem.add(index+1)
                     dataListNombre.add(listaPacientes.nombre+"")
                     dataListPaterno.add(listaPacientes.paterno+"")
                     dataListMaterno.add(listaPacientes.materno+"")
@@ -84,7 +90,7 @@ class ListaPacientesFragment : Fragment() {
                 val adapter = AdaptadorListaPaceintes(dataListItem,dataListNombre, dataListPaterno, dataListMaterno, dataListGenero)
                 // Asigna el adaptador al RecyclerView
                 recyclerView!!.adapter = adapter
-                Log.i("SergioPapito", " ===>Lista de Especialidades ==> " + vEspecialidades );
+                Log.i("GaryMorga", " ===>Lista de Especialidades ==> " + vEspecialidades );
 
             },
             Response.ErrorListener { error ->

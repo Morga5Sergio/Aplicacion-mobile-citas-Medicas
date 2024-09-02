@@ -99,8 +99,8 @@ class AdicionarPacienteFragment : Fragment(), TextWatcher {
 
         // ID de Cajas
         vCajaNombre = view.findViewById(R.id.vCajaNombre)
-        vCajaPaterno = view.findViewById(R.id.vCajaMaterno)
-        vCajaMaterno = view.findViewById(R.id.vCajaPaterno)
+        vCajaPaterno = view.findViewById(R.id.vCajaPaterno)
+        vCajaMaterno = view.findViewById(R.id.vCajaMaterno)
         vCajaSexo = view.findViewById(R.id.vCajaSexo)
         vCajaCedula = view.findViewById(R.id.vCajaCedula)
         vCajaCelular = view.findViewById(R.id.vCajaCelular)
@@ -135,20 +135,12 @@ class AdicionarPacienteFragment : Fragment(), TextWatcher {
         }
 
         requestQueue = Volley.newRequestQueue(requireContext())
+
         botonRegistro.setOnClickListener {
             var requestQueue: RequestQueue  = Volley.newRequestQueue(view.context);
             val url = GlobalVariables.UriAdicionarDatosPersonales
 
-            if(!vNombre.text.toString().equals("") &&
-                !vPaterno.text.toString().equals("") &&
-                !vMaterno.text.toString().equals("") &&
-                !spinnerSexo.toString().equals("") &&
-                !vCedula.text.toString().equals("") &&
-                !vCelular.text.toString().equals("") &&
-                !vTelefono.text.toString().equals("") &&
-                !vDireccion.text.toString().equals("") &&
-                !vCorreo.text.toString().equals("")
-                    ){
+            if(validarCampos()){
                 val jsonUsuario = JSONObject().apply {
                     put("nombre", vNombre.text.toString())
                     put("paterno", vPaterno.text.toString())
@@ -218,25 +210,54 @@ class AdicionarPacienteFragment : Fragment(), TextWatcher {
                     }
                 )
                 requestQueue.add(jsonObjectRequest);
-            }else {
-                vCajaNombre.helperText = "   Debe ingresar el Nombre"
-                vCajaPaterno.helperText = "   Debe ingresar el Paterno"
-                vCajaMaterno.helperText = "   Debe ingresar el Materno"
-                vCajaSexo.background = null
-                vCajaSexo.helperText = "   Debe ingresar el Sexo"
-                vCajaCedula.helperText = "   Debe ingresar la CI"
-                vCajaCelular.helperText = "   Debe ingresal el Celular"
-                vCajaTelefono.helperText = "   Debe ingresar el Telefono"
-                vCajaCorreo.helperText = "   Debe ingresar el Correo"
-                vCajaDireccion.helperText = "   Debe ingresar la direccion"
-                val snackbar2 = Snackbar.make(it, "Algunos Datos no tienen Datos", 1500)
-                snackbar2.show()
             }
 
         }
         return view;
     }
 
+    fun validarCampos() : Boolean
+    {
+        var valor = true
+        if(vNombre.text.toString().equals("")){
+            valor = false
+            vCajaNombre.helperText = "   Debe ingresar el Nombre"
+        }
+        if(vPaterno.text.toString().equals("")){
+            valor = false
+            vCajaPaterno.helperText = " Debe ingresal el Paterno"
+        }
+        if(vMaterno.text.toString().equals("")){
+            valor = false
+            vCajaMaterno.helperText = "   Debe ingresar el Materno"
+        }
+        if(spinnerSexo.toString().equals("")){
+            valor = false
+            vCajaSexo.background = null
+            vCajaSexo.helperText = "   Debe ingresar el Sexo"
+        }
+        if(vCedula.text.toString().equals("")){
+            valor = false
+            vCajaCedula.helperText = "   Debe ingresar la CI"
+        }
+        if(vCelular.text.toString().equals("")){
+            valor = false
+            vCajaCelular.helperText = "   Debe ingresal el Celular"
+        }
+        if(vTelefono.text.toString().equals("")){
+            valor = false
+            vCajaTelefono.helperText = "   Debe ingresar el Telefono"
+        }
+        if(vDireccion.text.toString().equals("")){
+            valor = false
+            vCajaDireccion.helperText = "   Debe ingresar la direccion"
+        }
+        if(vCorreo.text.toString().equals("")){
+            valor = false
+            vCajaCorreo.helperText = "   Debe ingresar el Correo"
+        }
+        return valor
+    }
     companion object {
         /**
          * Use this factory method to create a new instance of

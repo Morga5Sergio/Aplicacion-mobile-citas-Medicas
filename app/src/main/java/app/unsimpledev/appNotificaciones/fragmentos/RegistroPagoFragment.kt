@@ -129,6 +129,7 @@ class RegistroPagoFragment : Fragment() {
         // TODO ErrorMorga
         Log.i("FATT", " ==> Datos del Dcotor" + usuarioRecibido!!.persona_id );
         vPersonaId = usuarioRecibido!!.persona_id;
+
         // val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, items)
 
         listaEspecialidades(view)
