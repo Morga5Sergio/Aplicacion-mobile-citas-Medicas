@@ -110,17 +110,9 @@ class ListaCitasMedicasDoctorFragment : Fragment() {
                 spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                         val selectedItem = parent?.getItemAtPosition(position).toString()
-                        // Log.i("GaryMOrgaS", " Datos prueba ==> " + selectedItem  +" posicion DF "+  position);
                         Log.i("ListaPacientes" , " AAAA==> " + listaPaciente)
                         Log.i("ListaPacientes" , " listaIdPersona " + listaIdPersona[position])
-                        // TODO Me quede Aqui
-                        // Log.i("ListaPacienteObjeto" , " AAAA==> "  + listaPaciente[position].nombre + " Identificadod " + listaPaciente[position].idPaciente)
-                        // Log.i("posicionID", "  ==>IdPersona ==> "  + listaIdPersona[position])
-
                         listDatosRecycler(listaIdPaciente[position] )
-
-
-
                     }
                     override fun onNothingSelected(parent: AdapterView<*>?) {
                         // Acción a realizar cuando no se selecciona nada

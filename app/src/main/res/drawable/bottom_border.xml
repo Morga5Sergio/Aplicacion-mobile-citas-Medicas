@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Fondo transparente -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+
+    <!-- Línea inferior -->
+    <item
+        android:top="48dp"> <!-- Ajusta la posición para que la línea se coloque en la parte inferior -->
+        <shape android:shape="rectangle">
+            <size android:height="1dp" /> <!-- Grosor de la línea -->
+            <solid android:color="#737171" /> <!-- Color de la línea -->
+        </shape>
+    </item>
+
+</layer-list>

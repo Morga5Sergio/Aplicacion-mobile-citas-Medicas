@@ -1,13 +1,18 @@
 package app.unsimpledev.appNotificaciones.fragmentos
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
+import android.widget.*
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import app.unsimpledev.appNotificaciones.R
+import app.unsimpledev.appNotificaciones.respuestasHttp.MensajeRespuesta
+import app.unsimpledev.appNotificaciones.utilidades.GlobalVariables
 import com.android.volley.Request
 import com.android.volley.RequestQueue
 import com.android.volley.toolbox.JsonObjectRequest
@@ -15,10 +20,6 @@ import com.android.volley.toolbox.Volley
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.Gson
-import app.unsimpledev.appNotificaciones.R
-import app.unsimpledev.appNotificaciones.respuestasHttp.ActualizacionResponse
-import app.unsimpledev.appNotificaciones.respuestasHttp.MensajeRespuesta
-import app.unsimpledev.appNotificaciones.utilidades.GlobalVariables
 import org.json.JSONObject
 
 // TODO: Rename parameter arguments, choose names that match
@@ -31,10 +32,10 @@ private const val ARG_PARAM2 = "param2"
  * Use the [AdicionarPacienteFragment.newInstance] factory method to
  * create an instance of this fragment.
  */
-class AdicionarPacienteFragment : Fragment() {
+class AdicionarPacienteFragment : Fragment(), TextWatcher {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
-    private var param2: String? = null
+    private var spinnerSexo: String? = null
     private lateinit var botonRegistro: Button
     private lateinit var vSexo: EditText
     lateinit var vNombre: EditText
@@ -57,11 +58,15 @@ class AdicionarPacienteFragment : Fragment() {
     lateinit var vCajaCorreo: TextInputLayout
     lateinit var vCajaDireccion: TextInputLayout
 
+    private lateinit var spinner: Spinner
+    private lateinit var listaNombre: MutableList<String>
+
+    // spinner_sexo
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
             param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+
         }
     }
 
@@ -76,12 +81,22 @@ class AdicionarPacienteFragment : Fragment() {
         vNombre = view.findViewById(R.id.txtNombreAd)
         vPaterno = view.findViewById(R.id.txtPaternoAd)
         vMaterno = view.findViewById(R.id.txtMaternoAd)
-        vSexo = view.findViewById(R.id.txtSexoAd)
         vCedula = view.findViewById(R.id.idCedulaAd)
         vCelular = view.findViewById(R.id.txtCelularAd)
         vTelefono = view.findViewById(R.id.txtTelefonoAd)
         vDireccion = view.findViewById(R.id.editDireccionAd)
         vCorreo = view.findViewById(R.id.EdtEditCorreoAd)
+
+        vNombre.addTextChangedListener(this)
+        vPaterno.addTextChangedListener(this)
+        vMaterno.addTextChangedListener(this)
+        vCedula.addTextChangedListener(this)
+        vCelular.addTextChangedListener(this)
+        vTelefono.addTextChangedListener(this)
+        vDireccion.addTextChangedListener(this)
+        vCorreo.addTextChangedListener(this)
+
+
         // ID de Cajas
         vCajaNombre = view.findViewById(R.id.vCajaNombre)
         vCajaPaterno = view.findViewById(R.id.vCajaMaterno)
@@ -92,9 +107,34 @@ class AdicionarPacienteFragment : Fragment() {
         vCajaTelefono = view.findViewById(R.id.vCajaTelefono)
         vCajaCorreo = view.findViewById(R.id.vCajaCorreo)
         vCajaDireccion = view.findViewById(R.id.vCajaDireccion)
+        spinner = view.findViewById(R.id.spinner_sexo)
+
+        // Funcion ComboBox
+        listaNombre = mutableListOf()
+        listaNombre.add("Seleccione Sexo")
+        listaNombre.add("Hombre")
+        listaNombre.add("Mujer")
+
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, listaNombre)
+        spinner.adapter = adapter
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selectedItem = parent?.getItemAtPosition(position).toString()
+                Log.i("ListaPacientes" , " AAAA==> " + selectedItem)
+                if(!selectedItem.equals("Seleccione Sexo")){
+                    spinnerSexo = selectedItem
+                }else {
+                    spinnerSexo = ""
+                }
+
+
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                // Acción a realizar cuando no se selecciona nada
+            }
+        }
 
         requestQueue = Volley.newRequestQueue(requireContext())
-
         botonRegistro.setOnClickListener {
             var requestQueue: RequestQueue  = Volley.newRequestQueue(view.context);
             val url = GlobalVariables.UriAdicionarDatosPersonales
@@ -102,7 +142,7 @@ class AdicionarPacienteFragment : Fragment() {
             if(!vNombre.text.toString().equals("") &&
                 !vPaterno.text.toString().equals("") &&
                 !vMaterno.text.toString().equals("") &&
-                !vSexo.text.toString().equals("") &&
+                !spinnerSexo.toString().equals("") &&
                 !vCedula.text.toString().equals("") &&
                 !vCelular.text.toString().equals("") &&
                 !vTelefono.text.toString().equals("") &&
@@ -113,7 +153,7 @@ class AdicionarPacienteFragment : Fragment() {
                     put("nombre", vNombre.text.toString())
                     put("paterno", vPaterno.text.toString())
                     put("materno", vMaterno.text.toString())
-                    put("genero", vSexo.text.toString())
+                    put("genero", spinnerSexo.toString())
                     put("tipoPaciente", "paciente")
                     put("celular", vCelular.text.toString())
                     put("telefono", vTelefono.text.toString())
@@ -138,13 +178,34 @@ class AdicionarPacienteFragment : Fragment() {
                             vNombre.setText("")
                             vPaterno.setText("")
                             vMaterno.setText("")
-                            vSexo.setText("")
+
+                            //spinnerSexo.toString() setText("")
+                            // Suponiendo que tu adaptador es un ArrayAdapter o similar
+                            val defaultPosition = (adapter as ArrayAdapter<String>).getPosition("Seleccione Sexo")
+
+                            // Establecer el valor por defecto en el Spinner
+                            spinner.setSelection(defaultPosition)
+
                             vCedula.setText("")
                             vCelular.setText("")
                             vTelefono.setText("")
                             vDireccion.setText("")
                             vCorreo.setText("")
 
+                            // Crear un Drawable desde el recurso (si necesitas usar un Drawable)
+                            val drawable = ContextCompat.getDrawable(requireContext(), R.drawable.bottom_border)
+                            // Establecer el fondo directamente
+                            vCajaSexo.background = drawable
+
+                            vCajaNombre.helperText = null
+                            vCajaPaterno.helperText = null
+                            vCajaMaterno.helperText = null
+                            vCajaSexo.helperText = null
+                            vCajaCedula.helperText = null
+                            vCajaCelular.helperText = null
+                            vCajaTelefono.helperText = null
+                            vCajaCorreo.helperText = null
+                            vCajaDireccion.helperText = null
                             val snackbar2 = Snackbar.make(it, "Los Datos se actualizaron exitosamente", 1500)
                             snackbar2.show()
                         }else {
@@ -161,6 +222,7 @@ class AdicionarPacienteFragment : Fragment() {
                 vCajaNombre.helperText = "   Debe ingresar el Nombre"
                 vCajaPaterno.helperText = "   Debe ingresar el Paterno"
                 vCajaMaterno.helperText = "   Debe ingresar el Materno"
+                vCajaSexo.background = null
                 vCajaSexo.helperText = "   Debe ingresar el Sexo"
                 vCajaCedula.helperText = "   Debe ingresar la CI"
                 vCajaCelular.helperText = "   Debe ingresal el Celular"
@@ -193,5 +255,46 @@ class AdicionarPacienteFragment : Fragment() {
                     putString(ARG_PARAM2, param2)
                 }
             }
+    }
+
+    override fun beforeTextChanged(charSequence: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+    }
+
+    override fun onTextChanged(charSequence: CharSequence?, p1: Int, p2: Int, p3: Int) {
+        if (vNombre.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaNombre.setHelperText("")
+        }
+        if (vPaterno.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaPaterno.setHelperText("")
+        }
+        if (vMaterno.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaMaterno.setHelperText("")
+        }
+
+        if (vCedula.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaCedula.setHelperText("")
+        }
+        if (vCelular.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaCelular.setHelperText("")
+        }
+        if (vTelefono.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaTelefono.setHelperText("")
+        }
+        if (vDireccion.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaDireccion.setHelperText("")
+        }
+        if (vCorreo.getText().hashCode() == charSequence.hashCode()) {
+            if (charSequence!!.length > 0) vCajaCorreo.setHelperText("")
+        }
+
+        if(!spinnerSexo.equals("Seleccione Sexo")){
+            vCajaSexo.background = null
+            vCajaSexo.helperText = ""
+        }
+    }
+
+    override fun afterTextChanged(p0: Editable?) {
+
     }
 }

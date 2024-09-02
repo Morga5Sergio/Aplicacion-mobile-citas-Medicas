@@ -5,13 +5,16 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import androidx.core.app.NotificationCompat
+import app.unsimpledev.appNotificaciones.ObjetoClases.NotificacionDto
 import app.unsimpledev.appNotificaciones.R
+import bo.gob.sin.mobile.administraciontributaria.ui.activity.menu.SocketHandler
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -73,7 +76,13 @@ class EnvioNotificacionFragment : Fragment() {
     }
 
     private fun displayNotification() {
-        val builder = NotificationCompat.Builder(requireContext(), CHANNEL_ID)
+
+        val vNotificacionDto = NotificacionDto(titleTextView!!.text.toString(), descriptionTextView!!.text.toString())
+
+
+        SocketHandler.getSocket().emit("android", vNotificacionDto)
+        // TODO Notificacion
+        /*val builder = NotificationCompat.Builder(requireContext(), CHANNEL_ID)
             .setSmallIcon(R.drawable.persona_uno)
             .setContentTitle(titleTextView!!.text)
             .setContentText(descriptionTextView!!.text)
@@ -81,7 +90,7 @@ class EnvioNotificacionFragment : Fragment() {
 
         val notificationManager: NotificationManager =
             requireActivity().getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.notify(1, builder.build())
+        notificationManager.notify(1, builder.build())*/
     }
     companion object {
         /**

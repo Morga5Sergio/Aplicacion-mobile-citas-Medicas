@@ -40,33 +40,75 @@
                 android:layout_marginBottom="0.5dp"
                 app:srcCompat="@drawable/consultorio" />
 
-            <Switch
-                android:id="@+id/switch1"
-                android:layout_width="110dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:checked="true"
-                android:text="Doctor" />
-
             <EditText
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:text=""
                 android:hint="Prueba"/>
-            <!--<com.google.android.material.textfield.TextInputLayout
+
+            <!-- Ojo en   -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/caja_tipo"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:boxStrokeColor="#EDEDED"
-                >-->
-                <EditText
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:textColorHint="@color/md_theme_dark_inverseOnSurface"
+                app:boxStrokeColor="@color/md_theme_dark_background"
+                app:endIconTint="@color/md_theme_dark_inverseOnSurface"
+                app:errorEnabled="true"
+                app:helperText=""
+                >
+
+                <AutoCompleteTextView
+                    android:id="@+id/actipo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:cursorVisible="false"
+                    android:digits="aábcbcdeéfghiíjklmnñoópqrstuúvwxyz-AÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚVWXYZ 1234567890.,"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:hint="Seleccione Tipo de Usuario"
+                    android:importantForAutofill="noExcludeDescendants"
+                    android:popupBackground="@color/icono_header_background"
+                    android:textColor="@color/md_theme_dark_background"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/caja_pass"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_marginTop="8dp"
+                android:hint="Contraseña"
+                app:endIconMode="password_toggle"
+                app:errorEnabled="true"
+                app:helperText=""
+                app:helperTextEnabled="true"
+                app:layout_constraintTop_toBottomOf="@+id/caja_usuario"
+                app:startIconDrawable="@drawable/ic_key"
+                tools:layout_editor_absoluteX="19dp"
+                app:hintTextColor="@color/md_theme_dark_background"
+                app:boxStrokeColor="@color/md_theme_dark_background"
+                app:helperTextTextColor="@color/md_theme_dark_background"
+                app:startIconTint="@color/md_theme_dark_inverseOnSurface"
+                app:endIconTint="@color/md_theme_dark_inverseOnSurface"
+                android:textColorHint="@color/md_theme_dark_inverseOnSurface">
+
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/edtUsuario"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:hint="Contraseña"
-                    android:drawableLeft="@drawable/persona_uno"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    />
+                    android:layout_height="wrap_content"
+                    android:layout_margin="2dp"
+                    android:inputType="textPassword"
+                    android:textColor="@color/md_theme_dark_inverseOnSurface"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+
 
             <Button
                 android:id="@+id/btn_login"
@@ -75,16 +117,8 @@
                 android:text="Ingresar"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+
                 />
-            <Button
-                android:id="@+id/button_open_scanner"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Registrar"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
 
             <Button
                 android:id="@+id/button_face_detect"
@@ -101,69 +135,7 @@
                 android:id="@+id/texto_id"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:text="">
-
-            </TextView>
-
+                android:text=""/>
         </LinearLayout>
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-
-
-
-
-
-
-
-
-
-
-<!--
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:background="#EDEDED"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
-
-    <LinearLayout
-        android:id="@+id/linearLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="32dp"
-        android:layout_marginBottom="32dp"
-        android:orientation="vertical"
-        android:padding="18dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <Button
-            android:id="@+id/button_open_scanner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Open QR Scanner"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
-
-        <Button
-            android:id="@+id/button_face_detect"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Open Face Detection"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_open_scanner" />
-
-    </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>-->

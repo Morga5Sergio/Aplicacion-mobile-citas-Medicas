@@ -2,20 +2,23 @@ package app.unsimpledev.appNotificaciones
 
 import Usuario
 import UsuarioResponse
-import android.app.Notification
+import android.app.ActivityManager
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.textclassifier.ConversationActions.Message
+import android.view.View
+import android.widget.AdapterView
+import android.widget.AdapterView.OnItemClickListener
+import android.widget.AutoCompleteTextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts.*
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.appcompat.app.AppCompatActivity
-import com.android.volley.Request
-import com.android.volley.RequestQueue
-import com.android.volley.toolbox.JsonObjectRequest
-import com.android.volley.toolbox.Volley
-import com.google.android.material.snackbar.Snackbar
-import com.google.gson.Gson
+import app.unsimpledev.appNotificaciones.adaptadores.dtoSpinner.TipoUsuarioDto
+import app.unsimpledev.appNotificaciones.adaptadores.spiner.TipoUsuarioAdapter
 import app.unsimpledev.appNotificaciones.databinding.ActivityMainBinding
 import app.unsimpledev.appNotificaciones.facedetector.FaceDetectionActivity
 import app.unsimpledev.appNotificaciones.qrscanner.ScannerActivity
@@ -23,22 +26,33 @@ import app.unsimpledev.appNotificaciones.respuestasHttp.Doctor
 import app.unsimpledev.appNotificaciones.respuestasHttp.DoctorResponse
 import app.unsimpledev.appNotificaciones.utilidades.GlobalVariables
 import app.unsimpledev.appNotificaciones.utilidades.MySharedPreferences
-import com.google.android.gms.tasks.OnCompleteListener
-import com.google.android.gms.tasks.Task
-import com.google.android.gms.tasks.Tasks
+import bo.gob.sin.mobile.administraciontributaria.BootBroadcast
+import bo.gob.sin.mobile.administraciontributaria.common.serviceNotification.ServicioNotificacion
+import bo.gob.sin.mobile.administraciontributaria.ui.activity.menu.SocketHandler
+import com.android.volley.Request
+import com.android.volley.RequestQueue
+import com.android.volley.toolbox.JsonObjectRequest
+import com.android.volley.toolbox.Volley
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.firebase.messaging.RemoteMessage
+import com.google.gson.Gson
+import io.socket.client.Socket
 import org.json.JSONObject
+
 class MainActivity : AppCompatActivity() {
 
     private val cameraPermission = android.Manifest.permission.CAMERA
     private lateinit var binding: ActivityMainBinding
     private var action = Action.QR_SCANNER
-    private var TipoPersona: String? = null
-
-
-
+    private var TipoPersona: String? = ""
+    private var myBroadcas = BootBroadcast()
+    private lateinit var mSocket: Socket
+    private val caja_tipo: TextInputLayout? = null
+    var act_tipo: AutoCompleteTextView? = null
+    var tipoUsuarioAdapter: TipoUsuarioAdapter? = null
     private val requestPermissionLauncher =
         registerForActivityResult(RequestPermission()) { isGranted ->
             if (isGranted) {
@@ -53,32 +67,35 @@ class MainActivity : AppCompatActivity() {
         FirebaseApp.initializeApp(this);
         var requestQueue: RequestQueue  = Volley.newRequestQueue(this);
         val mySharedPreferences = MySharedPreferences(this)
-        binding.buttonOpenScanner.setOnClickListener {
-            /*this.action = Action.QR_SCANNER           requestCameraAndStart()*/
-            sendNotification()
-            //sendNotificationToTopic()
-            val snackbar2 = Snackbar.make(it, "Se envio la notificacion", 1500)
-            snackbar2.show()
-        }
 
-        //binding.switch1.isChecked = true
-        TipoPersona = "doctor"
-        // TODO CAMBIAR a un combo
-        binding.switch1.setOnCheckedChangeListener { buttonView, isChecked ->
-            if (isChecked) {
-                binding.switch1.setText("Doctor")
-                TipoPersona = "doctor"
-                // El Switch está activado
-                // Realiza alguna acción cuando el Switch está activado
-            } else {
-                binding.switch1.setText("Paciente")
-                TipoPersona = "paciente"
-                // El Switch está desactivado
-                // Realiza alguna acción cuando el Switch está desactivado
+        // Inicia el servidor de notificaciones
+        funcionSocket()
+        startNotificationService()
+        registerBroadcastReceiver()
+
+
+        val tipoUsuarioLista: MutableList<TipoUsuarioDto> = ArrayList<TipoUsuarioDto>()
+        tipoUsuarioLista.add(TipoUsuarioDto(1, "Doctor"))
+        tipoUsuarioLista.add(TipoUsuarioDto(2, "Paciente"))
+
+        tipoUsuarioAdapter = TipoUsuarioAdapter(this, tipoUsuarioLista)
+        binding.actipo.setAdapter(tipoUsuarioAdapter)
+
+        binding.actipo!!.onItemClickListener =
+            OnItemClickListener { parent: AdapterView<*>, view: View?, position: Int, id: Long ->
+                Log.i("MorgaLiuca", " ==> " + parent.getItemAtPosition(position) as TipoUsuarioDto )
+                Log.i("MorgaLiuca", " ==> " + parent.getItemAtPosition(position) as TipoUsuarioDto )
+                var datos = parent.getItemAtPosition(position) as TipoUsuarioDto
+                Log.i("MorgaLiuca", " ==> " + datos.tipoUsuarioId )
+                if(datos.tipoUsuarioId == 1 ){
+                    TipoPersona = "doctor"
+                }else {
+                    TipoPersona = "Paciente"
+                }
+                // parent.getItemAtPosition(position) as TipoUsuarioDto
             }
-        }
         binding.btnLogin.setOnClickListener {
-            if(binding.edtUsuario.getText().toString() != ""  ){
+            if(binding.edtUsuario.getText().toString() != "" && !TipoPersona.equals("")  ){
                 // TODO Consulta de codigo
                 val codigo = binding.edtUsuario.getText().toString()
                 // Se va a guardar en SharedPreference
@@ -175,7 +192,7 @@ class MainActivity : AppCompatActivity() {
                     requestQueue.add(jsonObjectRequest);
                 }
             }else {
-                val snackbar = Snackbar.make(it, "Ingrese su código", 1500)
+                val snackbar = Snackbar.make(it, "Ingrese el tipo o la contraseña", 1500)
                 snackbar.show() // Muestra el Snackbar
             }
         }
@@ -187,6 +204,77 @@ class MainActivity : AppCompatActivity() {
 
     }
 
+    private fun funcionSocket() {
+
+        // Asignando soce socket()
+        SocketHandler.setSocket()
+        // estableciendo conneccion de socket()
+        SocketHandler.establishConnection()
+
+
+        /*try {
+            mSocket = IO.socket("http://192.168.1.211:39568/")
+        } catch (e: URISyntaxException) {
+            Log.e("SocketIO", "Error creating socket", e)
+        }
+
+        mSocket.on(Socket.EVENT_CONNECT, Emitter.Listener {
+            Log.d("SocketIO", "Connected")
+            mSocket.emit("event_name", "data")
+        }).on("event_name", Emitter.Listener { args ->
+            val data = args[0] as JSONObject
+            try {
+                val message = data.getString("message")
+                Log.d("SocketIO", "Received message: $message")
+            } catch (e: JSONException) {
+                Log.e("SocketIO", "Error parsing JSON", e)
+            }
+        }).on(Socket.EVENT_DISCONNECT, Emitter.Listener {
+            Log.d("SocketIO", "Disconnected")
+        })
+
+        mSocket.connect()*/
+    }
+
+    /**
+     * Método para Iniciar servicio de notificaciones si no está en ejecución
+     * @author
+     */
+    private fun startNotificationService() {
+        val serviceIntentData = Intent(this, ServicioNotificacion::class.java)
+        if (!isServiceRunning(this, ServicioNotificacion::class.java)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                startForegroundService(serviceIntentData)
+            } else {
+                startService(serviceIntentData)
+            }
+        }
+    }
+
+    /**
+     * Método para Registrar broadcast receiver
+     * @author
+     */
+    private fun registerBroadcastReceiver() {
+        val intentFilter = IntentFilter("android.intent.action.BATTERY_LOW")
+        val objReceiver = MyBroadcastReceiver()
+        registerReceiver(objReceiver, intentFilter)
+        myBroadcas = BootBroadcast()
+        broadcastIntent()
+    }
+    fun broadcastIntent() {
+        registerReceiver(myBroadcas, IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION))
+    }
+
+    private fun isServiceRunning(context: Context, serviceClass: Class<*>): Boolean {
+        val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        for (service in manager.getRunningServices(Int.MAX_VALUE)) {
+            if (serviceClass.name == service.service.className) {
+                return true
+            }
+        }
+        return false
+    }
     private fun sendNotification() {
         /*val fcm = FirebaseMessaging.getInstance()
         fcm.send(RemoteMessage.Builder("295491659462" + "@fcm.googleapis.com")
