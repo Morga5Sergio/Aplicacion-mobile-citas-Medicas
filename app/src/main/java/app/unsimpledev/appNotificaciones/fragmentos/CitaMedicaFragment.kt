@@ -92,24 +92,28 @@ class CitaMedicaFragment : Fragment() {
                                       2 Ortodoncia
                                       3 Periodoncia
                   * */
-                vEspecialidades.arrEspecialidades.forEachIndexed{index, especialidad ->
-                    dataList.add(especialidad.idEspecialidad.toString())
-                    dataListEspecialidades.add(especialidad.nombreEspecialidad.toString())
-                    when (index) {
-                        0 -> {
-                            // Cirugia Oral
-                            resId =  resources.getIdentifier("estetica_dental", "drawable", requireActivity().packageName)
+                    vEspecialidades.arrEspecialidades.forEachIndexed{index, especialidad ->
+                        dataList.add(especialidad.idEspecialidad.toString())
+                        dataListEspecialidades.add(especialidad.nombreEspecialidad.toString())
+                        when (index) {
+                            0 -> {
+                                // Cirugia Oral
+                                resId =  resources.getIdentifier("estetica_dental", "drawable", requireActivity().packageName)
+                            }
+                            1 -> {
+                                // Ortodoncia
+                                resId =  resources.getIdentifier("ortodoncia", "drawable", requireActivity().packageName)
+                            }
+                            2 -> {
+                                // Periodoncia
+                                resId =  resources.getIdentifier("ped_dental", "drawable", requireActivity().packageName)
+                            }
+                            4 -> {
+                                // implantologia
+                                resId = resources.getIdentifier("diente_fragturado", "drawable", requireActivity().packageName)
+                            }
                         }
-                        1 -> {
-                            // Ortodoncia
-                            resId =  resources.getIdentifier("ortodoncia", "drawable", requireActivity().packageName)
-                        }
-                        2 -> {
-                            // Periodoncia
-                            resId =  resources.getIdentifier("ped_dental", "drawable", requireActivity().packageName)
-                        }
-                    }
-                    dataListImagenes.add(resId)
+                        dataListImagenes.add(resId)
                 }
 
                 val spanCount = 2 // Número de columnas en el grid
@@ -128,51 +132,6 @@ class CitaMedicaFragment : Fragment() {
         )
 
         requestQueue.add(jsonObjectRequest)
-
-        /*val dataList = listOf("1", "2", "3", "4", "5")
-        val dataListEspecialidades = listOf("Estetica Dental", "Extracciones", "Pediatria dental", "Implante dental", "Ortodoncia")
-        val dataListIdEspecialidad = listOf("0", "1", "2", "3", "4")
-        val dataListImagenes: MutableList<Int> = mutableListOf()
-
-        dataListIdEspecialidad.forEachIndexed() { index, idEspecialidad ->
-            when (index) {
-                0 -> {
-                    println("Opción 1 seleccionada")
-                    resId =  resources.getIdentifier("estetica_dental", "drawable", requireActivity().packageName)
-                }
-                1 -> {
-                    resId =  resources.getIdentifier("extraccciones", "drawable", requireActivity().packageName)
-                    println("Opción 2 seleccionada")
-                }
-                2 -> {
-                    resId =  resources.getIdentifier("ped_dental", "drawable", requireActivity().packageName)
-                    println("Opción 3 o 4 seleccionada")
-                }
-                3 -> {
-                    resId =  resources.getIdentifier("impl_dental", "drawable", requireActivity().packageName)
-                    println("Opción 2 seleccionada")
-                }
-                4 -> {
-                    resId =  resources.getIdentifier("ortodoncia", "drawable", requireActivity().packageName)
-                    println("Opción 2 seleccionada")
-                }
-                else -> {
-                    println("Opción no reconocida")
-                }
-            }
-            dataListImagenes.add(resId)
-        }
-*/
-
-        //    val recyclerView: RecyclerView = view.findViewById(R.id.idReciclerCitaMedica)
-
-   /*     val spanCount = 2 // Número de columnas en el grid
-        val gridLayoutManager = GridLayoutManager(requireContext(), spanCount)
-        recyclerView!!.layoutManager = gridLayoutManager
-        // Crea tu adaptador
-        val adapter = AdaptadorCitaMedica(dataList, dataListImagenes, dataListEspecialidades)
-        // Asigna el adaptador al RecyclerView
-        recyclerView!!.adapter = adapter*/
     }
 
     private fun actualizarDatos( view: View, idPersona: Int) {

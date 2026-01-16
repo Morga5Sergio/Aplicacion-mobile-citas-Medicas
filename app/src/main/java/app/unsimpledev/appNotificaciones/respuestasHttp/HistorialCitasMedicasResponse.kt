@@ -30,7 +30,10 @@ data class ListaMedica(
     @SerializedName("materno")
     val materno: String?,
     @SerializedName("id_persona_ori")
-    val id_persona_ori: Int?
+    val id_persona_ori: Int?,
+    @SerializedName("fecha")
+    val fecha: String?,
+
 ):Parcelable{
     constructor(parcel: Parcel) : this(
         parcel.readValue(Int::class.java.classLoader) as? Int,
@@ -43,7 +46,8 @@ data class ListaMedica(
         parcel.readString(),
         parcel.readString(),
         parcel.readString(),
-        parcel.readValue(Int::class.java.classLoader) as? Int
+        parcel.readValue(Int::class.java.classLoader) as? Int,
+        parcel.readString(),
     ) {
     }
 
@@ -59,6 +63,7 @@ data class ListaMedica(
         parcel.writeString(paterno)
         parcel.writeString(materno)
         parcel.writeValue(id_persona_ori)
+        parcel.writeString(fecha)
     }
 
     override fun describeContents(): Int {
@@ -66,8 +71,9 @@ data class ListaMedica(
     }
 
     override fun toString(): String {
-        return "ListaMedica(cita_id_paciente=$cita_id_paciente, persona_id=$persona_id, doctor_id=$doctor_id, id_especialidad=$id_especialidad, nombre_especialidad=$nombre_especialidad, nro_ficha_medica=$nro_ficha_medica, doctor_persona_id=$doctor_persona_id, nombre=$nombre, paterno=$paterno, materno=$materno, id_persona_ori=$id_persona_ori)"
+        return "ListaMedica(cita_id_paciente=$cita_id_paciente, persona_id=$persona_id, doctor_id=$doctor_id, id_especialidad=$id_especialidad, nombre_especialidad=$nombre_especialidad, nro_ficha_medica=$nro_ficha_medica, doctor_persona_id=$doctor_persona_id, nombre=$nombre, paterno=$paterno, materno=$materno, id_persona_ori=$id_persona_ori, fecha=$fecha)"
     }
+
 
     companion object CREATOR : Parcelable.Creator<ListaMedica> {
         override fun createFromParcel(parcel: Parcel): ListaMedica {

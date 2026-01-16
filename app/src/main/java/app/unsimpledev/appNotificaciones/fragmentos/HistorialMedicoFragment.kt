@@ -1,5 +1,6 @@
 package app.unsimpledev.appNotificaciones.fragmentos
 
+import Usuario
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -35,7 +36,7 @@ class HistorialMedicoFragment : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
     private lateinit var requestQueue: RequestQueue
-
+    private var pIdPaciente: Int? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
@@ -55,18 +56,19 @@ class HistorialMedicoFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_historial_medico, container, false)
-
-
         val recyclerView: RecyclerView = view.findViewById(R.id.idReciclerHistorial)
-
-        /* val spanCount = 2 // Número de columnas en el grid
-         val gridLayoutManager = GridLayoutManager(requireContext(), spanCount)*/
-
         val layoutManagerVertical  = LinearLayoutManager(requireContext())
+
+        val usuarioRecibido = arguments?.getParcelable<Usuario>("DatosActu")
+
+        Log.i("morga_SSS", " ====> " + usuarioRecibido)
+        pIdPaciente = usuarioRecibido!!.id_paciente
+        Log.i("morga_SSS", " ====>Id_persona _Original " + usuarioRecibido)
         requestQueue = Volley.newRequestQueue(context);
         val jsonHistorialCita = JSONObject().apply {
-            put("id_paciente", 1)
+            put("id_paciente", pIdPaciente)
         }
+
         val arraListItem: MutableList<Int> = mutableListOf()
         val arrListNroFicha: MutableList<Int> = mutableListOf()
         val arrListEspecialidad: MutableList<String> = mutableListOf()
@@ -83,11 +85,11 @@ class HistorialMedicoFragment : Fragment() {
                 Log.i("GAryMorga", "  Respuesta ==> "  + vResponse);
 
                 vResponse.arrListaCitaMedica.forEachIndexed{index , listaHistorial ->
-                    arraListItem.add(index)
+                    arraListItem.add(index+1)
                     arrListNroFicha.add(listaHistorial.nro_ficha_medica!!)
                     arrListEspecialidad.add(listaHistorial.nombre_especialidad!!)
                     arrListNombreMedico.add(listaHistorial.paterno!!+ " " + listaHistorial.paterno!!+ " " + listaHistorial.materno )
-                    arrListaFecha.add("12-5-30")
+                    arrListaFecha.add(listaHistorial.fecha!!)
                 }
 
                 layoutManagerVertical.orientation = LinearLayoutManager.VERTICAL

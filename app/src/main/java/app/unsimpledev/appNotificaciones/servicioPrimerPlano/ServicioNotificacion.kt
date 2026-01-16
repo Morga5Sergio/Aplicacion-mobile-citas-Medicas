@@ -80,6 +80,7 @@ class ServicioNotificacion : Service() {
         Log.i("NOtificacionA", " Entra Aqui Android");
         // SocketHandler.getSocket().off()
         SocketHandler.getSocket().on("noti") { args ->
+            Log.d("socketHud"," GaryMorga ::::::::::: "+args);
             Log.d("socketHud"," GaryMorga ::::::::::: "+args[0].toString());
             if(args.isNotEmpty()){
                 val data = args[0] as JSONObject

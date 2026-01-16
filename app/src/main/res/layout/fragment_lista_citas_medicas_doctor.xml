@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text=" Historial de citas medicas"
+            android:text=" Historial de citas medicas sfsd"
             android:textSize="18sp"
             android:layout_marginBottom="5dp"
             android:layout_marginTop="100dp"

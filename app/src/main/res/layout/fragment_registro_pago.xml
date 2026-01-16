@@ -32,7 +32,15 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Registro de Pago pacientes"
+            android:text="Registro y Seguimiento "
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" de pago pacientes"
             android:textSize="24sp"
             android:textStyle="bold"
             android:layout_gravity="center_horizontal"

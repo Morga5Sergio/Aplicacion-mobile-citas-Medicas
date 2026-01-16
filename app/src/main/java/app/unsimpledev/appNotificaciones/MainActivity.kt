@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
                 if(datos.tipoUsuarioId == 1 ){
                     TipoPersona = "doctor"
                 }else {
-                    TipoPersona = "Paciente"
+                    TipoPersona = "paciente"
                 }
                 // parent.getItemAtPosition(position) as TipoUsuarioDto
             }
@@ -185,7 +185,7 @@ class MainActivity : AppCompatActivity() {
                             }
                         },
                         { error ->
-                            Toast.makeText(this,"Error mensaje==> " +error.message.toString(), Toast.LENGTH_LONG).show()
+                            Toast.makeText(this,"Error sdfsd mensaje==> " +error.message.toString(), Toast.LENGTH_LONG).show()
                             println("Error: ${error.message}")
                         }
                     )

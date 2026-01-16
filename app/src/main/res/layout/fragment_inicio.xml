@@ -36,7 +36,7 @@
             android:layout_marginLeft="10px"
             android:layout_marginRight="10px"
             android:gravity="center"
-            android:text="Ahora puedes sacar tu ficha desde la comodidad de tu hogar u oficina"
+            android:text="Ahora puedes solicitar tu cita"
             android:textColor="#000"
             android:textSize="22dp" />
 
@@ -46,7 +46,7 @@
             android:layout_marginLeft="10px"
             android:layout_marginRight="10px"
             android:gravity="center"
-            android:text="Elige la especialidad y el horario"
+            android:text="Elige la especialidad para tu atención"
             android:textColor="#000"
             android:textSize="22dp" />
 

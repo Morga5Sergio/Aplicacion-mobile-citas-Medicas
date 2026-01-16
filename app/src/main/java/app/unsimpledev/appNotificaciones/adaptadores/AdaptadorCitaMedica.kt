@@ -50,7 +50,7 @@ class AdaptadorCitaMedica(private val dataList: List<String>,
         override fun onClick(v: View) {
             when (v.id) {
                 R.id.idButtonEspecialidad -> {
-                    Log.i("Datoss", " ==>S" + dataList[0])
+                    Log.i("Datoss", " ==>S " + dataList[adapterPosition])
                     val intent = Intent(context, SeleccionCitaActivity::class.java)
 
                     intent.putExtra("id_especialidad", dataList[adapterPosition])

@@ -4,9 +4,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Environment
+import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -51,11 +53,11 @@ class FichaActivity : AppCompatActivity() {
         setContentView(binding.root)
 
 
-        if(checkPermission()){
+     /*   if(checkPermission()){
             Toast.makeText(this, "Permiso Denegado", Toast.LENGTH_SHORT).show()
         } else {
             requestPermissions();
-        }
+        }*/
 
         pNombreMedico = intent.getStringExtra("nombreMedico");
 
@@ -63,12 +65,14 @@ class FichaActivity : AppCompatActivity() {
         pHorario = intent.getStringExtra("horario");
         pIdDoctor = intent.getIntExtra("idDoctor", 0);
 
+        Log.i("GaryMorga", " ==HOlrario => >" + pHorario )
         val mySharedPreferences = MySharedPreferences(context = this)
         vFechaActualServidor = intent.getStringExtra("fechaActualServidor");
         vNumeroFicha = intent.getIntExtra("vNroFicha", 0)
         Log.i("GAryMORGAS", " ===>NumeroDeFicha==> " + vNumeroFicha)
         val vNumeroFichaRestada =  vNumeroFicha!! -1;
         //val Ficha= vNumeroFicha!!.toInt() -1
+        // TODO Verificar nulo en valorFicha
         valorFicha = evaluarValor(vNumeroFicha!!.toInt())
         pNombreUsuario = mySharedPreferences.getString("nombreUsuario", "Paola Quispe")
         cedulaIdentidad = mySharedPreferences.getString("cedulaIdentidad", "11111111")
@@ -80,7 +84,7 @@ class FichaActivity : AppCompatActivity() {
         Log.i("Datos ", " idPersona==> " + pIdPersona );
 
         pFechaActual = obtenerFechaActual()
-
+        Log.i("GGGG", " pFechaActual==> $pFechaActual  valor de la ficha  $valorFicha  idDoctor ==>  $pIdDoctor  idPciente $pIdPaciente"   )
         binding.botonDescargaPdf.setOnClickListener{
             mostrarToast("La descarga del PDF se hizo correctamente")
             generarPDF()
@@ -93,7 +97,7 @@ class FichaActivity : AppCompatActivity() {
 
     fun guardarCitaMedica(idPaciente: Int, idDoctor: Int, fecha: String, hora: String, nroFicha: Int ){
         var requestQueue: RequestQueue = Volley.newRequestQueue(this);
-        val url = GlobalVariables.UriGuardarFichaMedica
+
         Log.i("GAryMorga_Ficha", " ===> idPaciente " +idPaciente+ " idDoctor " + idDoctor +" fecha "  + fecha + " hora " +hora  + " nroFicha " +nroFicha    )
         val jsonUsuario = JSONObject().apply {
             put("idPaciente", idPaciente)
@@ -102,8 +106,10 @@ class FichaActivity : AppCompatActivity() {
             put("horaInicio", hora)
             put("nroFichaMedica", nroFicha)
         }
+
+        Log.i("GaryMorga", " =====> " + jsonUsuario)
         val jsonObjectRequest = JsonObjectRequest(
-            Request.Method.POST, url, jsonUsuario,
+            Request.Method.POST, GlobalVariables.UriGuardarFichaMedica, jsonUsuario,
             { response ->
                 // Manejar la respuesta JSON array
                 val gson = Gson() // Asegúrate de tener la dependencia de Gson en tu archivo build.gradle
@@ -129,6 +135,7 @@ class FichaActivity : AppCompatActivity() {
         binding.txtCedula.setText("Cedula: " + cedulaIdentidad)
         binding.txtAfiliado.setText("Paciente: " +pNombreUsuario)
         binding.txtNroFicha.setText("Nro Ficha: " + valorFicha)
+        binding.txtHorario.setText(pHorario)
     }
 
     fun ActualizacionFicha(idDoctor: Int, numeroFicha: Int){

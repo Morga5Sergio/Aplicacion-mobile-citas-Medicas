@@ -97,7 +97,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Centro de salud dental"
+        android:text="Consultorio dental Blanco"
         android:textSize="18dp"
         android:layout_marginRight="20dp"
         android:layout_gravity="right"
@@ -115,7 +115,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tiempo estimado de la atención 15 mint. por ficha"
+        android:text="Tiempo estimado de la atención 45 mint. por ficha"
         android:textSize="12dp"
         android:layout_marginLeft="25dp"
         android:layout_marginRight="20dp"
@@ -132,6 +132,7 @@
         android:background="@drawable/custom_mensaje_historial"
         android:drawableLeft="@drawable/pdf_24_morag"
         android:onClick="pdfView"
+        android:visibility="gone"
         android:text="  Descargar en PDF  "
         android:textColor="#2196F3"></Button>
 </LinearLayout>

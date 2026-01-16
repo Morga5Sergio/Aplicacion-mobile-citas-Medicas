@@ -22,7 +22,10 @@ object SocketHandler {
     fun inicializarSocket() {
         if (!::mSocket.isInitialized) {
             Log.i("AAAA==>", "Entra verada" )
-            val serverUrl = "http://192.168.1.211:39568"
+            // val serverUrl = "http://192.168.1.211:39568"
+            //val serverUrl = "http://192.168.125.121:39568/"
+            val serverUrl = "http://192.168.1.210:39568/"
+            //val serverUrl = "http://192.168.24.122:39568/"
             val opts = IO.Options()
             opts.forceNew = true
             try {

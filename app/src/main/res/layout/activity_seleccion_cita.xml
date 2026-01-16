@@ -37,6 +37,18 @@
         android:textSize="15sp"
         android:textStyle="bold">
     </TextView>
+
+    <TextView
+        android:id="@+id/idSinDatos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No Se encontraron Datos"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:layout_marginTop="130dp"
+        android:textSize="15sp"
+        android:textStyle="bold">
+    </TextView>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerIdficha"
         android:layout_width="match_parent"
